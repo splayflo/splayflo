@@ -1,0 +1,42 @@
+{
+  "name": "@splayflo/flow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./headless": {
+      "types": "./src/headless.d.ts",
+      "import": "./src/headless.ts"
+    },
+    "./styles/react-flow.css": "./src/styles/react-flow.css"
+  },
+  "dependencies": {
+    "@jsquash/webp": "1.5.0",
+    "@nanostores/react": "catalog:",
+    "@splayflo/models": "workspace:*",
+    "@splayflo/sync": "workspace:*",
+    "@splayflo/wire": "workspace:*",
+    "@splayflo/uikit": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@tiptap/y-tiptap": "catalog:",
+    "@xyflow/react": "catalog:",
+    "@xyflow/system": "catalog:",
+    "fractional-indexing": "catalog:",
+    "idb-keyval": "^6.2.5",
+    "motion": "catalog:",
+    "nanostores": "catalog:",
+    "yjs": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

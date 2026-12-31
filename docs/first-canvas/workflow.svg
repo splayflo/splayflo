@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="384" viewBox="0 0 1000 384" role="img" aria-labelledby="title description">
+  <title id="title">Build a picture in Muse</title>
+  <desc id="description">Two Media cards feed a sunset and a transparent sailboat into Compose. Viewer shows the boat sailing along the coast.</desc>
+  <defs>
+    <linearGradient id="desk" x2="1" y2="1">
+      <stop stop-color="#151b29"/>
+      <stop offset="1" stop-color="#10121b"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#b5c9f8" opacity=".16"/>
+    </pattern>
+    <pattern id="alpha" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#364152"/>
+      <path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#404b5d"/>
+    </pattern>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ed7467"/>
+      <stop offset=".56" stop-color="#ffa96f"/>
+      <stop offset="1" stop-color="#ffdb8d"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".12" y2="1">
+      <stop stop-color="#6ac0bd"/>
+      <stop offset=".4" stop-color="#328998"/>
+      <stop offset="1" stop-color="#154761"/>
+    </linearGradient>
+    <linearGradient id="canvas" x2="1" y2="1">
+      <stop stop-color="#fffbe0"/>
+      <stop offset="1" stop-color="#ffce87"/>
+    </linearGradient>
+    <g id="coast">
+      <path fill="url(#sky)" d="M0 0h960v365H0z"/>
+      <circle cx="332" cy="227" r="170" fill="#ffda91" opacity=".25"/>
+      <circle cx="332" cy="227" r="130" fill="#fff0b7"/>
+      <path fill="#fff0b7" opacity=".48" d="M0 84h165l43 5H0zM539 149h250l-70 5H511zM377 57h141l-62 4h-79zM145 121h145l-65 6h-89z"/>
+      <path fill="#c7756e" d="M0 153 94 189l69 47 83 11 80 38 55 6 46 24 83-45 47-3 54-41 66-3 114-68 169-33v254H0Z"/>
+      <path fill="#975970" d="M0 101 56 139 145 236 181 241 220 272 274 283 370 336 441 352 0 352ZM960 100 865 151 834 150 738 226 656 249 629 277 517 326 441 345 960 353Z"/>
+      <path fill="#463954" d="M0 147 55 177 112 248 145 257 167 283 237 302 295 338 0 346ZM960 182 834 216 792 263 732 266 660 304 589 319 546 346 960 346Z"/>
+      <path fill="#202c43" d="M0 229 66 256 90 291 165 311 204 331 264 338 0 352ZM960 214 904 238 865 273 827 276 737 320 689 324 626 345 960 352Z"/>
+      <path fill="url(#water)" d="M0 340H960V540H0z"/>
+      <path fill="#ffe6a4" d="M198 340h263l-56 5H250ZM244 350h206l-106 5h-95zM220 359h189l-36 5H221zM301 369h131l-66 6h-80zM241 382h123l-23 6H229zM329 397h91l-49 6h-46zM254 414h92l-26 6h-96zM282 434h86l-34 7h-64zM236 462h94l-29 5h-91zM263 498h60l-10 5h-68z"/>
+      <path fill="#a0d4c3" d="M0 354h134l72 4H0zM679 353h257l-76 6H696zM97 372h116l-25 4H77zM665 384h292l-34 5H729zM41 406h158l35 5H16zM468 367h77l-13 3h-83zM576 421h253l-111 5H548zM140 451h91l-52 5h-58zM0 480h176l26 5H0zM730 510h153l-44 4H710z" opacity=".8"/>
+      <path fill="#143750" opacity=".65" d="M0 376h91l-25 4H0zM749 399h211v7H785zM0 425h111l30 9H0zM370 459h245l-41 6H355zM785 471h175v8H733zM0 511h113l68 8H0z"/>
+      <path fill="none" stroke="#432f47" stroke-width="6" stroke-linecap="round" d="M591 83q16 0 24 14 12-19 32-19M685 126q11 0 19 9 10-13 23-13M497 116q10 0 15 7 6-10 18-11"/>
+    </g>
+    <g id="sail">
+      <path fill="#17344d" opacity=".65" d="M440 422h275l-28 9H495zM494 439h169l-36 9H508zM548 458h129l-28 8H541zM560 481h79l-42 9h-59zM550 509h42l18 6h-78z"/>
+      <path fill="#fe9c73" d="M522 430h61l-38 10h-34zM548 449h56l-24 6h-64zM553 471h34l-13 6h-38z"/>
+      <path stroke="#22253d" stroke-width="6" d="M579 110v290"/>
+      <path fill="#fb5141" d="m576 110-71 15 71 12z"/>
+      <path fill="url(#canvas)" d="M569 142Q527 231 417 361L569 345Z"/>
+      <path fill="#ef664c" d="M569 269 476 285l-19 26 112-14z"/>
+      <path fill="#ffffeb" d="M590 170Q682 259 707 361L590 344Z"/>
+      <path fill="#f3a75c" d="M590 191Q637 261 643 352L590 344Z"/>
+      <path fill="#21233a" d="M539 368h85l23 24H510z"/>
+      <path fill="#f65a4e" d="M413 380h321l-54 37H455z"/>
+      <path fill="#1e2238" d="M423 388h299l-42 29H455z"/>
+      <path fill="#fff7d3" d="M380 413h142l-22 6H364zM594 413h186l-29 6H574zM440 422h108l-47 4h-80z"/>
+    </g>
+    <clipPath id="small"><rect width="176" height="99" rx="8"/></clipPath>
+    <clipPath id="large"><rect width="320" height="180" rx="10"/></clipPath>
+    <g id="socket"><circle r="8" fill="#121925"/><circle r="5" fill="#91ebd4"/></g>
+    <g id="card">
+      <rect width="200" height="155" rx="18" fill="#202837" stroke="#445165"/>
+      <rect x="14" y="16" width="15" height="13" rx="3" fill="none" stroke="#a9b5cf" stroke-width="1.8"/>
+      <path d="m15 26 4-4 3 3 3-2 3 3" fill="none" stroke="#a9b5cf" stroke-width="1.6"/>
+      <text x="40" y="31">Media</text>
+      <use xlink:href="#socket" x="200" y="78"/>
+    </g>
+  </defs>
+
+  <rect width="1000" height="384" rx="24" fill="url(#desk)"/>
+  <rect width="1000" height="384" rx="24" fill="url(#grid)"/>
+  <g fill="none" stroke="#77ddc6" stroke-width="3.5">
+    <path d="M232 96h33q12 0 12 12v72q0 12 12 12h33"/>
+    <path d="M232 288h33q12 0 12-12v-72q0-12 12-12h33M528 192h90"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#f5f6fa">
+    <use xlink:href="#card" x="32" y="18"/>
+    <g transform="translate(44 62)" clip-path="url(#small)">
+      <use xlink:href="#coast" transform="scale(.18333334)"/>
+    </g>
+    <use xlink:href="#card" x="32" y="210"/>
+    <g transform="translate(44 254)" clip-path="url(#small)">
+      <rect width="176" height="99" fill="url(#alpha)"/>
+      <use xlink:href="#sail" transform="scale(.18333334)"/>
+    </g>
+    <rect x="322" y="106" width="206" height="172" rx="20" fill="#202837" stroke="#526074"/>
+    <text x="425" y="144" text-anchor="middle">Compose</text>
+    <g fill="none" stroke-linejoin="round" stroke-width="2">
+      <path d="m425 202 63 26-63 26-63-26Z" fill="#215359" stroke="#78e4cc"/>
+      <path d="m425 183 63 26-63 26-63-26Z" fill="#29405a" stroke="#8eb8e6"/>
+      <path d="m425 164 63 26-63 26-63-26Z" fill="#634241" stroke="#ffb28e"/>
+    </g>
+    <use xlink:href="#socket" x="322" y="192"/>
+    <use xlink:href="#socket" x="528" y="192"/>
+    <rect x="618" y="72" width="350" height="240" rx="20" fill="#202837" stroke="#526074"/>
+    <g fill="none" stroke="#a9b5cf" stroke-width="2">
+      <path d="M637 97q10-14 20 0-10 14-20 0Z"/>
+      <circle cx="647" cy="97" r="3"/>
+    </g>
+    <text x="669" y="106">Viewer</text>
+    <circle cx="941" cy="97" r="5" fill="#91ebd4"/>
+    <g transform="translate(633 117)" clip-path="url(#large)">
+      <g transform="scale(.33333334)">
+        <use xlink:href="#coast"/>
+        <use xlink:href="#sail"/>
+      </g>
+    </g>
+    <use xlink:href="#socket" x="618" y="192"/>
+  </g>
+</svg>

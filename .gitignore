@@ -1,0 +1,25 @@
+# Local accounts, setup links and session signing keys
+.env
+.env.*
+*.auth-secret
+*.auth-secret.*
+*.setup.txt
+*.setup.txt.*
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Separate Git checkouts inside this repository
+/.worktrees/
+
+# Local media, model caches and build output
+.cache/
+node_modules/
+dist/
+apps/muse/src/routeTree.gen.ts
+apps/muse/src/styles/generated-colors.css
+*.log
+.DS_Store

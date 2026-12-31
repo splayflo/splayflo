@@ -1,0 +1,203 @@
+@scope ([data-replace-source-stage]:has([data-replace-scene])) {
+  .area-red {
+    --area: var(--red-9);
+  }
+  .area-cyan {
+    --area: var(--cyan-9);
+  }
+  .area-blue {
+    --area: var(--blue-9);
+  }
+  .area-violet {
+    --area: var(--violet-9);
+  }
+  .area-pink {
+    --area: var(--pink-9);
+  }
+  .proposed-outline {
+    fill: none;
+    stroke: var(--area);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    cursor: inherit;
+  }
+  .proposed-point {
+    fill: white;
+    stroke: var(--area);
+    pointer-events: none;
+  }
+  .polygon-edge-hit {
+    fill: none;
+    stroke: transparent;
+    cursor: inherit;
+    pointer-events: stroke;
+  }
+  .polygon-point-hit {
+    fill: transparent;
+    stroke: none;
+    cursor: inherit;
+    pointer-events: all;
+  }
+  .polygon-add-preview rect {
+    fill: var(--green-9);
+  }
+  .polygon-add-preview path,
+  .polygon-white-icon {
+    fill: none;
+    stroke: white;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+  .polygon-remove-fill {
+    fill: var(--red-9);
+    stroke: none;
+    pointer-events: none;
+  }
+  [data-remove-point] .polygon-point-hit {
+    cursor: pointer;
+  }
+  [data-polygon-editor]:focus {
+    outline: none;
+  }
+
+  [data-polygon-editor] [role="button"]:focus {
+    outline: none;
+  }
+
+  [data-polygon-editor][data-dragging],
+  [data-polygon-editor][data-dragging] * {
+    cursor: grabbing;
+  }
+
+  .polygon-assign-hit {
+    fill: transparent;
+    cursor: pointer;
+  }
+  .polygon-assign-hit.polygon-assigned {
+    fill: color-mix(in oklch, var(--area) 10%, transparent);
+  }
+
+  .proposed-outline {
+    fill: transparent;
+    cursor: pointer;
+  }
+  [data-region][data-selected="true"] .proposed-outline {
+    fill: color-mix(in oklch, var(--area) 8%, transparent);
+    stroke-width: 1.75;
+  }
+  [data-region][data-selected="false"] .proposed-outline {
+    stroke-width: 1.25;
+  }
+  [data-draw] svg[role="application"] {
+    cursor: crosshair;
+  }
+  [data-replace-scene][data-dragging] {
+    cursor: grabbing;
+  }
+  [data-geometry-cursor="point"] svg[role="application"],
+  [data-geometry-cursor="point"] [data-region] * {
+    cursor: grab;
+  }
+  [data-geometry-cursor="remove"] [data-region] * {
+    cursor: pointer;
+  }
+  .area-pin {
+    cursor: grab;
+  }
+  .area-pin[aria-pressed] {
+    cursor: pointer;
+  }
+  .area-pin:focus-visible .pin-face,
+  [data-polygon-point]:focus-visible .proposed-point {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  [data-draw] [data-region] path {
+    pointer-events: none;
+  }
+  [data-replace-scene] .polygon-remove-fill {
+    pointer-events: none;
+  }
+
+  [data-draw] .area-pin,
+  [data-leaving] .polygon-point-hit {
+    pointer-events: none;
+  }
+  .selection-bounds {
+    fill: none;
+    stroke: white;
+    pointer-events: none;
+  }
+  [data-resize-handle]:focus-visible .proposed-point {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  [data-resize-handle]:focus {
+    outline: none;
+  }
+  [data-geometry-cursor="edge"] svg[role="application"],
+  [data-geometry-cursor="edge"] [data-region] * {
+    cursor: pointer;
+  }
+
+  [data-resize-cursor="nwse-resize"],
+  [data-resize-cursor="nwse-resize"] * {
+    cursor: nwse-resize;
+  }
+
+  [data-resize-cursor="nesw-resize"],
+  [data-resize-cursor="nesw-resize"] * {
+    cursor: nesw-resize;
+  }
+
+  [data-resize-cursor="ns-resize"],
+  [data-resize-cursor="ns-resize"] * {
+    cursor: ns-resize;
+  }
+
+  [data-resize-cursor="ew-resize"],
+  [data-resize-cursor="ew-resize"] * {
+    cursor: ew-resize;
+  }
+
+  .area-pin[data-dock="top"] {
+    align-items: flex-end;
+  }
+  .area-pin[data-dock="bottom"] {
+    align-items: flex-start;
+  }
+  .area-pin[data-dock="left"] {
+    justify-content: flex-end;
+  }
+  .area-pin[data-dock="right"] {
+    justify-content: flex-start;
+  }
+}
+
+/* A captured gesture owns the cursor even after leaving its image or node. */
+html[data-replace-cursor="nwse-resize"],
+html[data-replace-cursor="nwse-resize"] * {
+  cursor: nwse-resize !important;
+}
+html[data-replace-cursor="nesw-resize"],
+html[data-replace-cursor="nesw-resize"] * {
+  cursor: nesw-resize !important;
+}
+html[data-replace-cursor="ns-resize"],
+html[data-replace-cursor="ns-resize"] * {
+  cursor: ns-resize !important;
+}
+html[data-replace-cursor="ew-resize"],
+html[data-replace-cursor="ew-resize"] * {
+  cursor: ew-resize !important;
+}
+html[data-replace-cursor="grabbing"],
+html[data-replace-cursor="grabbing"] * {
+  cursor: grabbing !important;
+}
+html[data-replace-cursor="pointer"],
+html[data-replace-cursor="pointer"] * {
+  cursor: pointer !important;
+}

@@ -1,0 +1,1 @@
+export { DeletedCanvases } from "./DeletedCanvases";

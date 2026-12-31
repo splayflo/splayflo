@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "contractId": "fal:fal-ai/marigold-v2#depth-estimation",
+  "modelRef": "fal:fal-ai/marigold-v2",
+  "operationId": "depth-estimation",
+  "revision": 2,
+  "fingerprint": "sha256:16ca7e5077d1d9e7650ffc175cf0124d65ee0e4dbbd3734ca68246b388fc527c",
+  "profileRefs": [],
+  "selectionPolicy": {
+    "outputs": [
+      {
+        "modality": "image",
+        "defaultOperationId": "depth-estimation",
+        "imageOperationId": "depth-estimation"
+      }
+    ]
+  },
+  "strategy": {
+    "id": "single-image",
+    "version": 1
+  },
+  "inputs": {
+    "sourceImage": {
+      "datatype": "image",
+      "shape": "scalar",
+      "minCount": 1,
+      "maxCount": {
+        "kind": "known",
+        "value": 1
+      }
+    }
+  },
+  "textPolicy": {
+    "kind": "none"
+  },
+  "constraints": {
+    "sourceImage": {
+      "provider": {
+        "mimeTypes": {
+          "kind": "unknown"
+        },
+        "maxBytes": {
+          "kind": "unknown"
+        },
+        "rawDimensions": {
+          "kind": "unknown"
+        }
+      },
+      "application": {
+        "mimeTypes": {
+          "kind": "known",
+          "value": ["image/jpeg", "image/png", "image/webp"]
+        },
+        "maxBytes": {
+          "kind": "known",
+          "value": 25165824
+        }
+      }
+    },
+    "request": {
+      "scope": "application",
+      "maxBytes": {
+        "kind": "known",
+        "value": 37748736
+      }
+    },
+    "seed": {
+      "providerRange": {
+        "kind": "unknown"
+      },
+      "applicationMinimum": {
+        "kind": "known",
+        "value": 0
+      }
+    }
+  },
+  "settings": {
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "minimumScope": "application",
+      "default": {
+        "kind": "provider-default"
+      },
+      "allowedOrigins": ["explicit", "generated"]
+    }
+  },
+  "binding": {
+    "codec": "fal-json",
+    "version": 1,
+    "endpointId": "fal-ai/marigold-v2",
+    "roleFields": {
+      "sourceImage": "image_url"
+    },
+    "settingFields": {
+      "seed": "seed"
+    },
+    "conversions": []
+  },
+  "routePolicy": {
+    "kind": "exact-endpoint",
+    "endpointId": "fal-ai/marigold-v2"
+  },
+  "output": {
+    "datatype": "image",
+    "decoder": {
+      "id": "single-image-url",
+      "version": 1,
+      "field": "image"
+    },
+    "semantic": "depth-visualization",
+    "encoding": "marigold-spectral"
+  },
+  "approval": {
+    "state": "candidate",
+    "reason": "Conformance tests and execution approval are not yet complete"
+  },
+  "evidence": [
+    {
+      "id": "marigold-schema-2026-10-04",
+      "kind": "provider-schema",
+      "sourceUrl": "https://api.fal.ai/v1/models?endpoint_id=fal-ai%2Fmarigold-v2&expand=openapi-3.0",
+      "observedOn": "2026-10-04",
+      "responseSha256": "c79a13f9ea1df371d3972d00e3117a5946069007bc6ae02fa58b636f3b3669b6",
+      "facts": {
+        "inputRequired": ["image_url"],
+        "inputPropertyNames": ["image_size", "image_url", "seed"],
+        "imageUrlType": "string",
+        "seedTypes": ["integer", "null"],
+        "seedMinimumPublished": false,
+        "seedMaximumPublished": false,
+        "outputRequired": ["image", "seed"],
+        "outputImageField": "image",
+        "outputEncoding": "Spectral"
+      }
+    },
+    {
+      "id": "marigold-rendered-api-2026-10-04",
+      "kind": "provider-docs",
+      "sourceUrl": "https://fal.ai/models/fal-ai/marigold-v2/api",
+      "observedOn": "2026-10-04",
+      "sections": ["Input.image_url", "Input.seed", "Output.image"]
+    },
+    {
+      "id": "application-media-input-policy-v1",
+      "kind": "application-source",
+      "paths": [
+        "apps/server/src/domains/muse/constants.ts",
+        "apps/server/src/domains/muse/routes/videoJobs.ts",
+        "packages/wire/src/constants.ts"
+      ],
+      "facts": {
+        "maxInputImageBytes": 10485760,
+        "maxRequestBytes": 15728640,
+        "allowedMimes": ["image/jpeg", "image/png", "image/webp"],
+        "seedMinimum": 0
+      }
+    }
+  ]
+}

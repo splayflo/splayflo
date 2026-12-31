@@ -1,0 +1,41 @@
+@import "@splayflo/uikit/styles/base.css";
+@import "@splayflo/uikit/styles/app-shell.css";
+@import "@splayflo/flow/styles/react-flow.css";
+
+@source "../../../../packages/flow/src/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+
+@layer base {
+  :root {
+    --colors-chart-text: oklch(0.42 0.01 255);
+    --colors-chart-grid: oklch(0.82 0.01 255);
+  }
+
+  [data-theme="dark"] {
+    --colors-chart-text: oklch(0.83 0.01 255);
+    --colors-chart-grid: oklch(0.34 0.01 255);
+  }
+}
+
+/* Concept C: the top nav is gone, so the nav-coupled full-bleed offsets from
+   uikit's app-shell.css no longer apply. These rules must stay unlayered —
+   unlayered CSS beats app-shell's @layer base regardless of import order. */
+#main-content[data-layout="full-bleed"] {
+  padding: 0;
+}
+
+#page-root[data-layout="full-bleed"] {
+  height: 100dvh;
+}
+
+/* Keep accepted saves mounted while masking the page and body portals. */
+body[data-muse-private-masked] > :not([data-muse-session-overlay]) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* A route transition can retain canvas snapshots outside the body. */
+:root:has(body[data-muse-private-masked])::view-transition {
+  opacity: 0 !important;
+}

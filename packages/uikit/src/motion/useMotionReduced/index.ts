@@ -1,0 +1,1 @@
+export { useMotionReduced } from "./useMotionReduced";

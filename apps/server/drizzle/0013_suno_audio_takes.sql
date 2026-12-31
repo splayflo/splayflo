@@ -1,0 +1,1 @@
+ALTER TABLE `muse_generation_runs` ADD `sunoAudio` text;

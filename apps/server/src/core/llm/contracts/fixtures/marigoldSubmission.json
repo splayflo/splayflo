@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "modelRef": "fal:fal-ai/marigold-v2",
+  "operationId": "depth-estimation",
+  "outputModality": "image",
+  "contract": {
+    "contractId": "fal:fal-ai/marigold-v2#depth-estimation",
+    "revision": 2,
+    "fingerprint": "sha256:16ca7e5077d1d9e7650ffc175cf0124d65ee0e4dbbd3734ca68246b388fc527c"
+  },
+  "mock": true,
+  "inputs": [
+    {
+      "kind": "image",
+      "inputKey": "source-edge:0",
+      "role": "sourceImage",
+      "fileIndex": 0
+    }
+  ],
+  "settings": [
+    {
+      "key": "seed",
+      "value": 42,
+      "origin": "explicit"
+    }
+  ]
+}

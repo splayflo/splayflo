@@ -1,0 +1,342 @@
+/* opsz.css carries the weight and optical-size axes (~120 KB latin); the
+   default index.css has weight only, and full.css is 1.4 MB. */
+@import "@fontsource-variable/google-sans-flex/opsz.css";
+@import "@fontsource-variable/google-sans-code";
+@import "tailwindcss";
+@import "./generated-colors.css";
+@import "./theme.css";
+@import "./canvas-themes.css";
+@import "../components/NodeUI/presets/ReplaceNode/polygon/polygon.css";
+
+@source "../**/*.{ts,tsx}";
+/* Force-generate socket color utilities (class names built dynamically in NodeSocket.tokens.ts) */
+@source inline("{fill,stroke,text}-socket-{circle,square,diamond}-{text,number,boolean,date,json,table,record,raster,vector,audio,video,mesh}");
+@source inline("{fill,stroke,text}-socket-hexagon-polymorphic");
+@source inline("fill-socket-wedge-{1,2,3,4,5,6}");
+/* Wire color utilities (class names built dynamically in NodeSocket.tokens.ts) */
+@source inline("wire-socket-{circle,square,diamond}-{text,number,boolean,date,json,table,record,raster,vector,audio,video,mesh}");
+@source inline("wire-socket-hexagon-polymorphic");
+@source inline("{fill,stroke,text}-socket-{flow,pending,error,wired}");
+@source inline("animate-{wave-sweep,wave-reject,wave-seat,socket-bloom,socket-reject,socket-seat,socket-available,pending-fade}");
+@source inline("flow-wave-{band,endpoint,mask-stroke,target-bloom,pending-core}");
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --font-body: "Google Sans Flex Variable", system-ui, sans-serif;
+  --font-mono: "Google Sans Code Variable", ui-monospace, monospace;
+  --font-prose: Georgia, "Times New Roman", serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+@layer base {
+  /* The browser draws its own widgets (classic scrollbars, when macOS shows
+     them for a connected mouse) dark rather than light in the dark theme. */
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* Interactive elements get a pointer cursor by default. Enabled buttons,
+     links, and ARIA interactive roles — disabled controls keep the default. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  label[for],
+  select:not(:disabled),
+  summary,
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  /* Sliders: the track takes a press, the thumb takes a drag. A press holds
+     the whole slider in the closed hand, so the cursor stays put while the
+     pointer drifts off the thumb. Radix marks a disabled slider's parts with
+     data-disabled, and those keep the default cursor. */
+  [data-slot="slider"]:not([data-disabled]) {
+    cursor: pointer;
+  }
+  [data-slot="slider-thumb"]:not([data-disabled]) {
+    cursor: grab;
+  }
+  [data-slot="slider"]:active:not([data-disabled]),
+  [data-slot="slider"]:active:not([data-disabled]) * {
+    cursor: grabbing;
+  }
+
+  /* Native ranges opt into the same thumb cursors as the UIKit Slider. */
+  input[data-slot="slider"]:not([data-disabled])::-webkit-slider-thumb {
+    cursor: grab;
+  }
+  input[data-slot="slider"]:not([data-disabled])::-moz-range-thumb {
+    cursor: grab;
+  }
+  input[data-slot="slider"]:active:not([data-disabled])::-webkit-slider-thumb {
+    cursor: grabbing;
+  }
+  input[data-slot="slider"]:active:not([data-disabled])::-moz-range-thumb {
+    cursor: grabbing;
+  }
+
+  /* Drags always use the same cursors: the open hand over anything that
+     drags (`data-draggable`), the closed hand for the whole drag. While a
+     pointer is captured, the browser shows the capture target's cursor
+     wherever the pointer goes, so the element holding the capture carries
+     `data-dragging` from the press to the release. !important because the
+     held element's own rules (the open hand over a draggable child, a
+     button's pointer) outrank a plain descendant rule. */
+  [data-draggable]:not([aria-disabled="true"]) {
+    cursor: grab;
+  }
+  [data-dragging],
+  [data-dragging] * {
+    cursor: grabbing !important;
+  }
+
+  /* Outside the canvas, one focus-visible ring for interactive elements. Replaces the UA
+     default outline (white halo) and the per-component `outline-2
+     outline-offset-2` treatment with a single subtle, keyboard-only iris ring
+     (alpha, tight 1px offset). Mouse clicks don't trigger :focus-visible, so
+     there is no click halo. Fields (Input/Textarea/Combobox) opt out — they own
+     their focus via a border-color swap — as does anything setting outline-none. */
+  :where(
+      button:not(:disabled),
+      [role="button"]:not([aria-disabled="true"]),
+      a[href],
+      label[for],
+      select:not(:disabled),
+      summary,
+      [role="tab"],
+      [role="menuitem"],
+      [role="option"],
+      [role="switch"]
+    ):focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--color-ring) 70%, transparent);
+    outline-offset: 1px;
+  }
+
+  /* Canvas controls use their resident pressed/selected states and field
+     borders. Suppress extra focus outlines, including outlines drawn on a
+     focused control's children. Portalled menus and editors on a canvas page
+     follow the same rule. Important overrides component outline utilities. */
+  :where(
+      .react-flow,
+      [data-slot="node"],
+      [data-slot="inline-expand-pop"],
+      [data-slot="viewer-overlay"],
+      [data-slot="flow-side-panel"],
+      body:has(.react-flow, [data-slot="node"])
+        :is(
+          [role="dialog"],
+          [role="alertdialog"],
+          [role="menu"],
+          [role="listbox"],
+          [data-slot="popover-content"]
+        )
+    ) {
+    &:is(:focus, :focus-visible),
+    :is(:focus, :focus-visible),
+    :is(:focus, :focus-visible) * {
+      outline: none !important;
+    }
+
+    [class*="focus-visible:ring"]:focus-visible {
+      --tw-ring-shadow: 0 0 #0000 !important;
+      --tw-ring-offset-shadow: 0 0 #0000 !important;
+    }
+  }
+
+  /* `font-size-adjust` scales every face to Inter's x-height (0.546 em): the
+     type scale was tuned on Inter, and Google Sans Flex's shorter lowercase
+     (0.51 em) would otherwise read ~7% smaller. Optical sizing is the browser
+     default (`font-optical-sizing: auto`), so small labels get the wider
+     small-size cut on their own. */
+  body {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-normal);
+    font-feature-settings: "cv01", "cv02";
+    font-size-adjust: ex-height 0.546;
+    color: var(--gray-12);
+    background-color: var(--gray-1);
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  h5 {
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h6 {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray-11);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* A progress bar's fill transitions on its own pseudo-element. Each
+     engine drops a selector list naming the other's pseudo-element, so
+     each gets a rule of its own. */
+  *::-webkit-progress-value {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  *::-moz-progress-bar {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  [data-slot="wave-edge-gradient"] animate {
+    display: none;
+  }
+}
+
+/* Storybook's toolbar sets data-motion="reduced" on the root. */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+:root[data-motion="reduced"] *::-webkit-progress-value {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+:root[data-motion="reduced"] *::-moz-progress-bar {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+:root[data-motion="reduced"] [data-slot="wave-edge-gradient"] animate {
+  display: none;
+}
+
+/* Toasts move on the house `toast` timing. Sonner injects its own unlayered
+   stylesheet with `transition: transform .4s, opacity .4s, height .4s` on
+   `[data-sonner-toast]`, and `transform .5s, opacity .2s` on a removed toast
+   of a collapsed stack. This rule is unlayered too and out-specifies both
+   (the last selector counts six attributes against sonner's five), so no
+   `!important` is needed. It sets durations and easing only; sonner keeps
+   choosing the properties. Under reduce motion the blocks above win, because
+   they are `!important`, and sonner's own reduce-motion rule is too. */
+[data-sonner-toaster] [data-sonner-toast],
+[data-sonner-toaster] [data-sonner-toast] > * {
+  transition-duration: var(--motion-toast-in);
+  transition-timing-function: var(--ease-enter);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-removed="true"],
+[data-sonner-toaster] [data-sonner-toast][data-removed="true"] > *,
+[data-sonner-toaster]
+  [data-sonner-toast][data-removed="true"][data-front][data-swipe-out][data-expanded] {
+  transition-duration: var(--motion-toast-out);
+  transition-timing-function: var(--ease-exit);
+}
+
+@utility flow-wave-band {
+  filter: drop-shadow(0 0 1.5px currentColor);
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+@utility flow-wave-endpoint {
+  fill: currentColor;
+  opacity: 0.58;
+}
+
+@utility flow-wave-mask-stroke {
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+@utility flow-wave-target-bloom {
+  animation-delay: 1.32s;
+}
+
+@utility flow-wave-pending-core {
+  filter: drop-shadow(0 0 1.5px currentColor);
+  opacity: 0.56;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  [data-glass] {
+    background: var(--color-surface-raised, var(--gray-2));
+  }
+}
+
+/* Wire drag (@splayflo/flow FlowEditor): a closed, grabbing hand for the
+   whole gesture, as if pulling a rope. !important because a React Flow
+   connection does not capture the pointer, so the cursor is whatever the
+   element under it asks for: the pane's and a node's grab, a button's
+   pointer, a socket's crosshair, a field's text caret. Each of those
+   outranks a plain descendant rule on specificity or layer. */
+.wire-drag-cursor,
+.wire-drag-cursor * {
+  cursor: grabbing !important;
+}
+
+/* Slice-to-delete gesture (@splayflo/flow FlowEditor): scissors cursor while
+   an Alt+drag cut is active. Also targets the pane so it wins over React
+   Flow's grab cursor. Mid-gray stroke stays visible on light and dark. */
+.slice-cursor,
+.slice-cursor .react-flow__pane,
+.slice-cursor .react-flow__pane.draggable {
+  cursor:
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23888888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0m0 11a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 8l12 11M9 16 21 5"/></svg>')
+    10 10,
+    crosshair;
+}

@@ -1,0 +1,164 @@
+/* Let the body gradient show through React Flow's canvas. The vendor
+   stylesheet is unlayered and beats Tailwind utilities, so override via
+   the documented CSS variable instead of a className. */
+.react-flow {
+  --xy-background-color: transparent;
+}
+
+/* Canvas controls: Concept C floating chip cluster, bottom-left. The vendor
+   panel carries margin: 15px on the same element, so zero it out and take the
+   offset from left/bottom directly — otherwise the authored values are
+   silently shifted +15px. */
+.react-flow .react-flow__controls {
+  left: 20px;
+  bottom: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--chip-border);
+  /* Match the chip radius and override the vendor shadow so the controls
+     sit at the same elevation as the other canvas overlays. */
+  border-radius: 11px;
+  background-color: var(--chip);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(10px);
+}
+
+/* Keep the stack's inset when the vendor's .react-flow__panel.left and
+   .react-flow__panel.bottom rules load after this stylesheet. */
+.react-flow .react-flow__panel.flow-chrome-stack {
+  left: 20px;
+  bottom: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.react-flow .flow-chrome-stack .react-flow__controls {
+  position: static;
+  left: auto;
+  bottom: auto;
+}
+
+:is(.react-flow, .flow-camera-bar) .react-flow__controls-button {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 7px;
+  background-color: transparent;
+  color: var(--color-foreground);
+}
+
+:is(.react-flow, .flow-camera-bar) .react-flow__controls-button [data-ui-icon] {
+  fill: none;
+}
+
+:is(.react-flow, .flow-camera-bar) .react-flow__controls-button:hover {
+  background-color: var(--color-overlay-hover);
+  color: var(--color-foreground);
+}
+
+/* A control that is on (the scissors) reads as the primary fill: the chrome
+   has one elevation, so emphasis comes from fill. */
+.react-flow .react-flow__controls-button[aria-pressed="true"],
+.react-flow .react-flow__controls-button[aria-pressed="true"]:hover {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* A disabled control reads as unavailable: the vendor sheet styles no
+   disabled state, and the rules above set colour unconditionally, so undo
+   and redo looked live with an empty stack. The hover override has to be
+   repeated here or the rule above still paints a hover chip under the
+   pointer. */
+:is(.react-flow, .flow-camera-bar) .react-flow__controls-button:disabled,
+:is(.react-flow, .flow-camera-bar) .react-flow__controls-button:disabled:hover {
+  background-color: transparent;
+  color: var(--color-muted-foreground);
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* NodeResizer: hide the always-on selection border/handles, keep a wide,
+   invisible grab area on each edge so the resize cursor only appears when the
+   pointer is actually in a resize position. The vendor line is a 1px painted
+   border with a ~1px hit area — too thin to grab and always visible. We drop
+   the paint (transparent border) and widen the interactive strip. */
+.react-flow .react-flow__resize-control.line {
+  border-color: transparent;
+}
+.react-flow .react-flow__resize-control.line.left,
+.react-flow .react-flow__resize-control.line.right {
+  width: 10px;
+}
+.react-flow .react-flow__resize-control.line.top,
+.react-flow .react-flow__resize-control.line.bottom {
+  height: 10px;
+}
+.react-flow .react-flow__resize-control.handle {
+  width: 14px;
+  height: 14px;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+/* React Flow ships a default skin for its four built-in node type names —
+   `input`, `default`, `output`, `group`. Every node here is a custom component
+   that draws its own chrome, so the skin is never wanted; a registered kind
+   that happens to share one of those names (`group` does) otherwise renders a
+   grey 150px box with 10px of padding *around* our own frame. The vendor
+   variables cover colour and shadow; padding, width and alignment are not
+   themable, so they are reset directly. */
+.react-flow {
+  --xy-node-background-color: transparent;
+  --xy-node-group-background-color: transparent;
+  --xy-node-border: 0 none transparent;
+  --xy-node-border-radius: 0;
+  --xy-node-color: inherit;
+  --xy-node-boxshadow-hover: none;
+  --xy-node-boxshadow-selected: none;
+}
+
+.react-flow .react-flow__node-input,
+.react-flow .react-flow__node-default,
+.react-flow .react-flow__node-output,
+.react-flow .react-flow__node-group {
+  width: auto;
+  padding: 0;
+  font-size: inherit;
+  text-align: left;
+}
+
+/* React Flow's own selection box is replaced by the temporary group
+   (`SelectionGroupOverlay`), which draws the box a Cmd+G frame would take.
+   `display: none`, not `visibility` or `opacity`: an invisible box still
+   catches presses and drags the selection. */
+.react-flow .react-flow__nodesselection {
+  display: none;
+}
+
+/* The marquee becomes the temporary group on release, so it takes the group's
+   paint — violet, quiet, dotted — and the color does not jump. */
+.react-flow {
+  --xy-selection-border: 1px dotted var(--color-selection-border);
+  --xy-selection-background-color: var(--color-selection-bg);
+}
+
+/* The drag marquee is sized by the pointer, so it gets the rounding at its
+   exact size: it must keep showing exactly what it will sweep. */
+.react-flow .react-flow__selection {
+  border-radius: var(--radius-box);
+}
+
+/* The pane is the one canvas surface the vendor stylesheet leaves selectable,
+   and every drag starts on it — so a marquee also anchored a native text
+   selection and swept whatever text it passed into a highlight, which only a
+   click in a text field cleared. Nothing on the pane is prose. Nodes already
+   carry this rule and the editors inside them take it back with `select-text`,
+   so the pane inherits nothing it needs. */
+.react-flow .react-flow__pane {
+  user-select: none;
+}

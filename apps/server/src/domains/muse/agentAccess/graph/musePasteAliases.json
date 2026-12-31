@@ -1,0 +1,13 @@
+{
+  "targetHandleAliases": {
+    "llm-prompt-sequence": "llm-data",
+    "llm-frame-pairs": "llm-data",
+    "llm-user": {
+      "chat-sequence-out": "llm-data"
+    },
+    "text-editor-seed": "text-editor-import"
+  },
+  "removedSourceHandles": [
+    "cinematic-style-refs-out"
+  ]
+}

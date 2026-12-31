@@ -1,0 +1,791 @@
+@theme {
+  --color-background: var(--gray-1);
+  --color-foreground: var(--gray-12);
+  --color-card: var(--gray-2);
+  --color-card-foreground: var(--gray-12);
+  --color-popover: var(--gray-2);
+  --color-popover-foreground: var(--gray-12);
+  --color-primary: var(--iris-9);
+  /* Fixed white: iris-9 solids are designed for white text in both themes
+     (same convention as --color-destructive-foreground). */
+  --color-primary-foreground: oklch(100% 0 0);
+  --color-secondary: var(--iris-3);
+  --color-secondary-foreground: var(--iris-11);
+  --color-muted: var(--gray-3);
+  --color-muted-foreground: var(--gray-11);
+  --color-accent: var(--gray-2);
+  --color-accent-foreground: var(--gray-12);
+  --color-destructive: var(--red-9);
+  --color-destructive-foreground: oklch(100% 0 0);
+  --color-border: var(--gray-6);
+  --color-input: var(--gray-6);
+  --color-ring: var(--iris-7);
+  --color-chart-grid: var(--gray-4);
+  --color-chart-text: var(--gray-11);
+  --color-surface-raised: var(--gray-2);
+  --color-surface-overlay: var(--gray-3);
+  --color-bg-raised: var(--gray-2);
+
+  --color-data-positive: var(--green-9);
+  --color-data-positive-muted: var(--green-3);
+  --color-data-positive-text: var(--green-11);
+  --color-data-negative: var(--red-9);
+  --color-data-negative-muted: var(--red-3);
+  --color-data-negative-text: var(--red-11);
+  --color-data-neutral: var(--gray-8);
+  --color-data-neutral-text: var(--gray-11);
+  --color-data-warning: var(--orange-9);
+  --color-data-warning-muted: var(--orange-3);
+  --color-data-warning-text: var(--orange-11);
+
+  --color-badge-neutral-bg: var(--gray-3);
+  --color-badge-neutral-text: var(--gray-11);
+  --color-badge-neutral-border: var(--gray-6);
+  --color-badge-muted-bg: var(--gray-2);
+  --color-badge-muted-text: var(--gray-10);
+  --color-badge-muted-border: var(--gray-5);
+  --color-badge-info-bg: var(--iris-3);
+  --color-badge-info-text: var(--iris-11);
+  --color-badge-info-border: var(--iris-6);
+  --color-badge-success-bg: var(--green-3);
+  --color-badge-success-text: var(--green-11);
+  --color-badge-success-border: var(--green-6);
+  --color-badge-complete-bg: var(--teal-3);
+  --color-badge-complete-text: var(--teal-11);
+  --color-badge-complete-border: var(--teal-6);
+  --color-badge-warning-bg: var(--orange-3);
+  --color-badge-warning-text: var(--orange-11);
+  --color-badge-warning-border: var(--orange-6);
+  --color-badge-danger-bg: var(--red-3);
+  --color-badge-danger-text: var(--red-11);
+  --color-badge-danger-border: var(--red-6);
+  --color-badge-cyan-bg: var(--cyan-3);
+  --color-badge-cyan-text: var(--cyan-11);
+  --color-badge-cyan-border: var(--cyan-6);
+
+  /* Solid disc fill behind the `complete` node-status check (high-mass success marker). */
+  --color-node-complete-fill: var(--green-9);
+
+  /* Node card corner. Anything drawn concentric with a card — the selection
+     box React Flow paints around selected nodes, a frame hugging one — derives
+     its own radius from this, so the shapes stay nested. */
+  --radius-node: 1.25rem;
+  --radius-media: 0.625rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --radius-full: 9999px;
+
+  --font-body: "Google Sans Flex Variable", system-ui, sans-serif;
+  --font-mono: "Google Sans Code Variable", ui-monospace, monospace;
+
+  /* Type roles between Tailwind's steps. `text-section` is the uppercase label
+     that heads a group (PROMPTS, SETTINGS, menu sections); pair it with
+     `uppercase` and add no tracking or weight — the token carries both.
+     `text-meta` is secondary detail: field labels, subtitles, hints. */
+  --text-section: 0.625rem;
+  --text-section--line-height: 0.875rem;
+  --text-section--letter-spacing: 0.12em;
+  --text-section--font-weight: 600;
+  --text-meta: 0.6875rem;
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-route: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: var(--motion-feedback);
+  --default-transition-timing-function: var(--ease-move);
+  --animate-overlay-fade-in: fade-in var(--motion-dialog-in) var(--ease-enter);
+  --animate-overlay-fade-out: fade-out var(--motion-dialog-out) var(--ease-exit);
+  --animate-overlay-open: scale-in var(--motion-popover-in) var(--ease-enter);
+  --animate-overlay-close: fade-out var(--motion-popover-out) var(--ease-exit);
+  --animate-dialog-open: scale-in var(--motion-dialog-in) var(--ease-enter);
+  --animate-panel-in-right: panel-in-right var(--motion-dialog-in)
+    var(--ease-enter);
+  --animate-panel-out-right: panel-out-right var(--motion-dialog-out)
+    var(--ease-exit) forwards;
+  --animate-pulse-subtle: pulse-subtle 2s infinite;
+  --animate-skeleton-aurora: skeleton-aurora 9s ease-in-out infinite alternate;
+  --animate-spin: spin var(--motion-spin) linear infinite;
+  --animate-slide-up-fade: slide-up-fade 250ms var(--ease-out);
+  --animate-wave-sweep: wave-sweep 1.85s linear infinite;
+  --animate-wave-reject: wave-reject 620ms var(--ease-out-quart) 1 both;
+  --animate-wave-seat: wave-seat 640ms var(--ease-out-quart) 1 both;
+  --animate-socket-bloom: socket-bloom 1.85s var(--ease-out-quart) infinite;
+  --animate-socket-reject: socket-reject 460ms var(--ease-out-quart) 1 both;
+  --animate-socket-seat: socket-seat 520ms var(--ease-out-quart) 1 both;
+  --animate-socket-available: socket-available 2s var(--ease-in-out) infinite;
+  --animate-pending-fade: pending-fade 2.2s var(--ease-in-out) infinite;
+  --animate-socket-glow: socket-glow 3.2s var(--ease-in-out) infinite;
+  --animate-socket-reject-soft: socket-reject-soft 700ms var(--ease-out-quart) 1
+    both;
+  --animate-socket-seat-soft: socket-seat-soft 900ms var(--ease-in-out) 1 both;
+  --animate-socket-available-soft: socket-available-soft 3s var(--ease-in-out)
+    infinite;
+  --animate-pending-fade-soft: pending-fade-soft 3.4s var(--ease-in-out)
+    infinite;
+  /* CanvasMark story recipes only (the shipped glass holds still) — two
+     blurred blobs drifting inside the glyph. The periods are deliberately
+     coprime-ish so the pair never repeats a frame; `alternate` keeps each
+     blob on one path instead of snapping back. */
+  --animate-canvas-mark-drift-a: canvas-mark-drift-a 7.5s var(--ease-in-out)
+    infinite alternate;
+  --animate-canvas-mark-drift-b: canvas-mark-drift-b 9.5s var(--ease-in-out)
+    infinite alternate;
+}
+
+/* Motion durations. Mirrors MOTION_MS in src/motion/constants.ts; the parity
+   test keeps the two equal. In :root, not @theme, so Tailwind never drops
+   them. Use duration-(--motion-<key>) for any other CSS duration. */
+:root {
+  --motion-feedback: 150ms;
+  --motion-popover-in: 150ms;
+  --motion-popover-out: 100ms;
+  --motion-handoff-fade-out: var(--motion-popover-out);
+  --motion-handoff-transfer: var(--motion-popover-out);
+  --motion-handoff-fade-in: var(--motion-popover-in);
+  --motion-handoff-transfer-delay: var(--motion-handoff-fade-out);
+  --motion-handoff-enter-delay: calc(
+    var(--motion-handoff-fade-out) +
+    var(--motion-handoff-transfer)
+  );
+  --motion-dialog-in: 200ms;
+  --motion-dialog-out: 150ms;
+  --motion-overlay-in: 200ms;
+  --motion-overlay-out: 150ms;
+  --motion-pop-in: 280ms;
+  --motion-pop-out: 140ms;
+  --motion-node-enter: 150ms;
+  --motion-node-exit: 100ms;
+  --motion-toast-in: 200ms;
+  --motion-toast-out: 150ms;
+  --motion-progress: 300ms;
+  --motion-camera: 300ms;
+  --motion-route: 350ms;
+  --motion-flash: 300ms;
+  --motion-spin: 800ms;
+}
+
+:root {
+  --glass-bg: oklch(0.96 0.008 260 / 0.72);
+  /* Alpha-less twin of --glass-bg, kept adjacent on purpose: flattening the
+     glass (see --node-surface-opaque) needs the colour without the alpha, and
+     color-mix cannot strip alpha off a token. Retune the two together. */
+  --glass-bg-opaque: oklch(0.96 0.008 260);
+  --glass-bg-heavy: oklch(0.97 0.005 260 / 0.75);
+  --glass-border: oklch(0.85 0.01 260 / 0.35);
+  --glass-border-strong: oklch(0.8 0.01 260 / 0.5);
+  --glass-shadow: oklch(0.5 0 0 / 0.08);
+  --glass-inset-bg: oklch(0.94 0.005 260 / 0.4);
+  --glass-inset-border: oklch(0.88 0.005 260 / 0.25);
+  /* A control raised out of an inset track (the selected segment). It has to
+     read as lifted in both themes, so it moves AWAY from the card's lightness
+     in each: brighter here, brighter still than the dark track below. An
+     accent fill cannot do this — in dark it lands darker than the track it
+     sits in and the selection disappears. */
+  --glass-raised-bg: oklch(0.995 0.003 260 / 0.92);
+  --overlay-scrim: oklch(0.2 0 0 / 0.4);
+  --overlay-hover: oklch(0.5 0 0 / 0.06);
+  --node-shadow-idle: 0px 4px 12px 0px oklch(0 0 0 / 0.1);
+  /* Share of the flattened card surface contributed by the glass: --glass-bg's
+     0.72 alpha times the card's /90 opacity. See --color-node-surface-opaque. */
+  --node-surface-glass-share: 64.8%;
+}
+
+/* Keep the warm socket wedge close to the other five hues in lightness.
+   The standard amber and yellow steps appear too bright at this size.
+   Define the same hand-tuned color in both themes so regenerating the
+   palette leaves the wedge unchanged. */
+:root {
+  --socket-wedge-warm: oklch(0.74 0.18 80);
+  /* Group frame accent. Violet is deliberately outside the node-state ramp
+     (cyan/green/blue/amber/red) and off the socket blue, so a frame is never
+     mistaken for a status. One accent per theme, composed into fill and edge
+     below: a frame is ground, so it is painted as a wash of its accent over
+     whatever canvas theme is loaded, never as an opaque ramp step. An opaque
+     `-3` slab reads as a second card and swallows the stage. */
+  --group-accent: var(--violet-9);
+}
+
+[data-theme="dark"] {
+  --socket-wedge-warm: oklch(0.74 0.18 80);
+  /* `--violet-9` is identical in both themes and sits too dark to read as a
+     wash on a dark stage, so the dark accent steps up the ramp. */
+  --group-accent: var(--violet-10);
+  --glass-bg: oklch(0.21 0.009 260 / 0.5);
+  --glass-bg-opaque: oklch(0.21 0.009 260);
+  --glass-bg-heavy: oklch(0.2 0.008 260 / 0.7);
+  --glass-border: oklch(0.3 0.01 260 / 0.35);
+  --glass-border-strong: oklch(0.4 0.02 260 / 0.5);
+  --glass-shadow: oklch(0 0 0 / 0.4);
+  --glass-inset-bg: oklch(0.12 0.01 260 / 0.2);
+  --glass-inset-border: oklch(0.25 0.01 260 / 0.25);
+  --glass-raised-bg: oklch(0.34 0.012 260 / 0.92);
+  --overlay-scrim: oklch(0 0 0 / 0.55);
+  --overlay-hover: oklch(1 0 0 / 0.06);
+  --node-shadow-idle: 0px 4px 12px 0px oklch(0 0 0 / 0.35);
+  /* Dark glass is 0.5 alpha, so 0.5 x 0.9. */
+  --node-surface-glass-share: 45%;
+}
+
+@theme inline {
+  /* Group frame. Fill and edge are the accent at low alpha so the canvas reads
+     through and a card inside stays the brighter surface. Selection does not
+     change the fill — only the edge goes solid — because a frame that brightens
+     on selection competes with its own members. */
+  --color-group-bg: color-mix(in oklab, var(--group-accent) 9%, transparent);
+  --color-group-border: color-mix(
+    in oklab,
+    var(--group-accent) 42%,
+    transparent
+  );
+  --color-group-border-strong: var(--group-accent);
+  --color-group-text: var(--violet-11);
+  /* The frame's raised surface: the member-count pill, and the hover fill of a
+     control seated on the band. It is read on top of the frame's own 9% wash,
+     so it has to clear that by enough to register as a lit control rather than
+     a slightly darker patch of ground. */
+  --color-group-fill-raised: color-mix(
+    in oklab,
+    var(--group-accent) 24%,
+    transparent
+  );
+
+  /* The temporary group around a multi-node selection. Same hue as the frame,
+     because both mean "group"; quieter, because it is not saved yet. Cmd+G
+     turns it into a frame, and only the paint changes. The border is dotted
+     (set in NodeFrame), unlike the dashed edge of a frame that is a drop
+     target. Values from the approved mockup (spec 2026-09-19, variant 4). */
+  --color-selection-bg: color-mix(
+    in oklab,
+    var(--group-accent) 5%,
+    transparent
+  );
+  --color-selection-border: color-mix(
+    in oklab,
+    var(--group-accent) 55%,
+    transparent
+  );
+  --color-selection-text: color-mix(
+    in oklab,
+    var(--violet-11) 75%,
+    transparent
+  );
+  --color-selection-fill-raised: color-mix(
+    in oklab,
+    var(--group-accent) 20%,
+    transparent
+  );
+
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-bg-heavy: var(--glass-bg-heavy);
+  --color-glass-border: var(--glass-border);
+  --color-glass-border-strong: var(--glass-border-strong);
+  --color-glass-shadow: var(--glass-shadow);
+  --color-glass-inset-bg: var(--glass-inset-bg);
+  --color-glass-inset-border: var(--glass-inset-border);
+  --color-glass-raised-bg: var(--glass-raised-bg);
+  --color-overlay-scrim: var(--overlay-scrim);
+  --color-overlay-hover: var(--overlay-hover);
+  /* The node card's rendered colour, flattened to one opaque value. The card is
+     `bg-glass-bg/90 backdrop-blur-md`, and `Node` sets `isolation: isolate` — a
+     backdrop root — so the blur never samples the page and contributes no
+     colour. What the eye reads is therefore just `--glass-bg` at 0.648 alpha
+     over the canvas. NOT `--color-card`, which is an opaque token the card
+     never paints. Built from the same two inputs the card composites, so a
+     glass or canvas retune carries through instead of silently drifting.
+
+     The mix MUST live here rather than on `:root`. `--bg-base` is declared on
+     `body` (app-shell.css) and inherits downward; a var() is substituted at the
+     element that DECLARES it, so composing this on `:root` silently takes the
+     `--gray-1` fallback and lands ~L .004 light of the real surface. `@theme
+     inline` emits the mix verbatim into the utility, so it resolves on the
+     socket — which does inherit `--bg-base`. `--gray-1` stays as the fallback
+     for surfaces outside the app shell (Storybook decorators, isolated
+     renders). */
+  --color-node-surface-opaque: color-mix(
+    in oklab,
+    var(--glass-bg-opaque) var(--node-surface-glass-share),
+    var(--bg-base, var(--gray-1))
+  );
+  /* Canvas overlays share this shadow. The mark's SVG filter needs the
+     shadow color on its own, so it uses --glass-shadow directly. */
+  --shadow-glass: 0 4px 12px var(--glass-shadow);
+
+  /* NodeSocket — modality × subtype palette */
+  --color-socket-circle-text: var(--blue-9);
+  --color-socket-circle-number: var(--amber-9);
+  --color-socket-circle-boolean: var(--violet-9);
+  --color-socket-circle-date: var(--teal-9);
+  --color-socket-square-json: var(--amber-9);
+  --color-socket-square-table: var(--orange-9);
+  --color-socket-square-record: var(--yellow-9);
+  --color-socket-diamond-raster: var(--purple-9);
+  --color-socket-diamond-vector: var(--pink-9);
+  --color-socket-diamond-audio: var(--cyan-9);
+  --color-socket-diamond-video: var(--green-9);
+  /* Use a custom gold between orange and amber for a 3D model file. */
+  --color-socket-diamond-mesh: oklch(0.72 0.15 64);
+  /* The polymorphic socket paints six flat wedges, one per hexagon side,
+     rather than a single fill. `--color-socket-hexagon-polymorphic` stays the
+     socket's nominal colour — it feeds the glow keyframes' `currentColor` and
+     any consumer that needs one representative hue — and is the warm wedge,
+     the brightest of the six. The wedge palette itself is ordered around the
+     colour wheel so no two neighbouring sides collide. */
+  --color-socket-hexagon-polymorphic: var(--socket-wedge-warm);
+  --color-socket-wedge-1: var(--red-9);
+  --color-socket-wedge-2: var(--socket-wedge-warm);
+  --color-socket-wedge-3: var(--green-9);
+  --color-socket-wedge-4: var(--cyan-9);
+  --color-socket-wedge-5: var(--blue-9);
+  --color-socket-wedge-6: var(--pink-9);
+
+  /* 3D stages — the axes, in the colors every 3D tool gives them: X red,
+     Y green, Z blue (Model View's floor lines and axis gizmo). */
+  --color-axis-x: var(--red-9);
+  --color-axis-y: var(--green-9);
+  --color-axis-z: var(--blue-9);
+
+  /* Node UI — transient motion colors */
+  --color-socket-flow: var(--blue-9);
+  --color-socket-pending: var(--amber-9);
+  --color-socket-error: var(--red-9);
+  --color-socket-wired: var(--green-9);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes panel-out-right {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Soft colour on an oversized layer, drifting and turning slowly. */
+@keyframes skeleton-aurora {
+  from {
+    transform: translate(-12%, -8%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(12%, 8%) rotate(30deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave-sweep {
+  0% {
+    opacity: 0.08;
+  }
+
+  8% {
+    opacity: 0.72;
+  }
+
+  82% {
+    opacity: 0.84;
+  }
+
+  100% {
+    opacity: 0.08;
+  }
+}
+
+@keyframes wave-reject {
+  0% {
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.86;
+  }
+
+  52% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wave-seat {
+  0% {
+    opacity: 0;
+  }
+
+  16% {
+    opacity: 0.64;
+  }
+
+  72% {
+    opacity: 0.76;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Glow only — the drop-shadow on the host <svg> hugs the rendered shape, so the
+   coloured border glows. No opacity/brightness: the fill and the opaque backing
+   disc stay untouched, so the socket never goes translucent and the card border
+   stays hidden behind hollow sockets. */
+@keyframes socket-bloom {
+  0%,
+  44%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  12% {
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+}
+
+@keyframes socket-reject {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  32% {
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+}
+
+@keyframes socket-available {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 1.5px currentColor);
+  }
+}
+
+@keyframes pending-fade {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+}
+
+@keyframes socket-seat {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  42% {
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+/* Shimmer pack socket states: same drop-shadow language as the pulse socket
+   keyframes above, but dimmer (≤1.5px blur) and slower — a quiet glow rather
+   than a bloom. */
+@keyframes socket-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 1.5px currentColor);
+  }
+}
+
+@keyframes socket-reject-soft {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  40% {
+    filter: drop-shadow(0 0 1.5px currentColor);
+  }
+}
+
+@keyframes socket-seat-soft {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 1px currentColor);
+  }
+
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+@keyframes socket-available-soft {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 0.75px currentColor);
+  }
+}
+
+@keyframes pending-fade-soft {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 1px currentColor);
+  }
+}
+
+/* Offsets are user units in the mark's 349.49 × 535.07 viewBox, not pixels —
+   the blobs ride the glyph at any rendered size. */
+@keyframes canvas-mark-drift-a {
+  from {
+    transform: translate(70px, 130px);
+  }
+
+  to {
+    transform: translate(290px, 430px);
+  }
+}
+
+@keyframes canvas-mark-drift-b {
+  from {
+    transform: translate(300px, 470px);
+  }
+
+  to {
+    transform: translate(40px, 90px);
+  }
+}
+
+/* Socket rainbow — six overlapping blobs, one per LLM socket wedge. Short
+   local drifts plus a shared wheel so the glyph stays a rainbow gradient
+   instead of a single scheme accent. Offsets are user units. */
+.canvas-mark-socket-1 {
+  fill: var(--color-socket-wedge-1);
+  animation:
+    canvas-mark-socket-drift-1 6.5s var(--ease-in-out) infinite alternate,
+    canvas-mark-socket-wheel 12s ease-in-out infinite;
+}
+
+.canvas-mark-socket-2 {
+  fill: var(--color-socket-wedge-2);
+  animation:
+    canvas-mark-socket-drift-2 7.2s var(--ease-in-out) infinite alternate,
+    canvas-mark-socket-wheel 12s ease-in-out infinite -2s;
+}
+
+.canvas-mark-socket-3 {
+  fill: var(--color-socket-wedge-3);
+  animation:
+    canvas-mark-socket-drift-3 8s var(--ease-in-out) infinite alternate,
+    canvas-mark-socket-wheel 12s ease-in-out infinite -4s;
+}
+
+.canvas-mark-socket-4 {
+  fill: var(--color-socket-wedge-4);
+  animation:
+    canvas-mark-socket-drift-4 6.8s var(--ease-in-out) infinite alternate,
+    canvas-mark-socket-wheel 12s ease-in-out infinite -6s;
+}
+
+.canvas-mark-socket-5 {
+  fill: var(--color-socket-wedge-5);
+  animation:
+    canvas-mark-socket-drift-5 7.6s var(--ease-in-out) infinite alternate,
+    canvas-mark-socket-wheel 12s ease-in-out infinite -8s;
+}
+
+.canvas-mark-socket-6 {
+  fill: var(--color-socket-wedge-6);
+  animation:
+    canvas-mark-socket-drift-6 8.4s var(--ease-in-out) infinite alternate,
+    canvas-mark-socket-wheel 12s ease-in-out infinite -10s;
+}
+
+@keyframes canvas-mark-socket-wheel {
+  0% {
+    fill: var(--color-socket-wedge-1);
+  }
+
+  16.6% {
+    fill: var(--color-socket-wedge-2);
+  }
+
+  33.3% {
+    fill: var(--color-socket-wedge-3);
+  }
+
+  50% {
+    fill: var(--color-socket-wedge-4);
+  }
+
+  66.6% {
+    fill: var(--color-socket-wedge-5);
+  }
+
+  83.3% {
+    fill: var(--color-socket-wedge-6);
+  }
+
+  100% {
+    fill: var(--color-socket-wedge-1);
+  }
+}
+
+@keyframes canvas-mark-socket-drift-1 {
+  from {
+    transform: translate(248px, 72px);
+  }
+
+  to {
+    transform: translate(292px, 108px);
+  }
+}
+
+@keyframes canvas-mark-socket-drift-2 {
+  from {
+    transform: translate(148px, 148px);
+  }
+
+  to {
+    transform: translate(188px, 188px);
+  }
+}
+
+@keyframes canvas-mark-socket-drift-3 {
+  from {
+    transform: translate(218px, 228px);
+  }
+
+  to {
+    transform: translate(258px, 268px);
+  }
+}
+
+@keyframes canvas-mark-socket-drift-4 {
+  from {
+    transform: translate(118px, 298px);
+  }
+
+  to {
+    transform: translate(158px, 338px);
+  }
+}
+
+@keyframes canvas-mark-socket-drift-5 {
+  from {
+    transform: translate(198px, 378px);
+  }
+
+  to {
+    transform: translate(238px, 422px);
+  }
+}
+
+@keyframes canvas-mark-socket-drift-6 {
+  from {
+    transform: translate(138px, 448px);
+  }
+
+  to {
+    transform: translate(178px, 492px);
+  }
+}

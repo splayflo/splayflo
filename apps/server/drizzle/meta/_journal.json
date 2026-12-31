@@ -1,0 +1,146 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791021784405,
+      "tag": "0000_baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791021932108,
+      "tag": "0001_video_jobs_usage_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791022092919,
+      "tag": "0002_accounts_and_usage",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1791552277789,
+      "tag": "0003_media_store",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1791640056616,
+      "tag": "0004_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1792423872575,
+      "tag": "0005_youthful_wolfsbane",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1792585739183,
+      "tag": "0006_skinny_the_leader",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1793208500418,
+      "tag": "0007_clever_the_anarchist",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1794942150554,
+      "tag": "0008_right_blink",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1794952800000,
+      "tag": "0009_muse_mutation_protocol",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796212151708,
+      "tag": "0010_muse_agent_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796214608060,
+      "tag": "0011_muse_agent_oauth",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796214700675,
+      "tag": "0012_muse_agent_activity_pagination",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796227566456,
+      "tag": "0013_suno_audio_takes",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796244538501,
+      "tag": "0014_muse_agent_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1796320423835,
+      "tag": "0015_muse_agent_canvas_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1796374768440,
+      "tag": "0016_muse_chat_turns",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1796378871552,
+      "tag": "0017_chat_message_claims",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1796380994014,
+      "tag": "0018_legacy_chat_outcomes",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1798106343616,
+      "tag": "0019_muse_agent_identity",
+      "breakpoints": true
+    }
+  ]
+}

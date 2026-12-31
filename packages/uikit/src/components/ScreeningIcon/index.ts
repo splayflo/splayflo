@@ -1,0 +1,1 @@
+export { ScreeningIcon } from "./ScreeningIcon";

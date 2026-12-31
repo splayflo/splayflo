@@ -1,0 +1,25 @@
+{
+  "name": "@splayflo/models",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./contracts/*": "./src/contracts/*.ts",
+    "./types": "./src/types.ts",
+    "./constants": "./src/constants.ts",
+    "./filters/*": "./src/filters/*.ts",
+    "./anthropicModels": "./src/anthropicModels.ts",
+    "./falModels": "./src/falModels.ts",
+    "./normalizeGatewayModel": "./src/normalizeGatewayModel.ts",
+    "./normalizeModels": "./src/normalizeModels.ts",
+    "./refs/parseModelRef": "./src/refs/parseModelRef.ts",
+    "./contracts/fixtures/*.json": "./src/contracts/fixtures/*.json"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,2 @@
+# Preserve publisher license bytes across Git line-ending settings.
+licenses/*.txt -text

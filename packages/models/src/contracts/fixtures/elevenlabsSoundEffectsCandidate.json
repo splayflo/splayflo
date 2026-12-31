@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "contractId": "fal:elevenlabs/sound-effects/v3#sound-effects",
+  "modelRef": "fal:elevenlabs/sound-effects/v3",
+  "operationId": "sound-effects",
+  "revision": 1,
+  "fingerprint": "sha256:90362f14f7959304e6857d54667a598e39de85a10b7a7f137f8308b69bf40c29",
+  "profileRefs": [],
+  "selectionPolicy": {
+    "outputs": [
+      {
+        "modality": "audio",
+        "defaultOperationId": "sound-effects"
+      }
+    ]
+  },
+  "strategy": {
+    "id": "text-prompt",
+    "version": 1
+  },
+  "inputs": {},
+  "textPolicy": {
+    "kind": "prompt",
+    "requirement": "required",
+    "context": "prepend",
+    "composerVersion": 1,
+    "maxLength": 450,
+    "blank": "omit"
+  },
+  "constraints": {
+    "request": {
+      "scope": "application",
+      "maxBytes": {
+        "kind": "known",
+        "value": 37748736
+      }
+    }
+  },
+  "settings": {
+    "duration": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 30,
+      "minimumScope": "provider",
+      "maximumScope": "provider",
+      "default": {
+        "kind": "provider-default"
+      },
+      "allowedOrigins": ["explicit"]
+    },
+    "promptInfluence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "minimumScope": "provider",
+      "maximumScope": "provider",
+      "default": {
+        "kind": "value",
+        "value": 0.3
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    },
+    "loop": {
+      "type": "boolean",
+      "default": {
+        "kind": "value",
+        "value": false
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    },
+    "outputFormat": {
+      "type": "string",
+      "values": ["mp3_44100_128"],
+      "default": {
+        "kind": "value",
+        "value": "mp3_44100_128"
+      },
+      "allowedOrigins": ["operation-default"]
+    }
+  },
+  "binding": {
+    "codec": "fal-json",
+    "version": 1,
+    "endpointId": "elevenlabs/sound-effects/v3",
+    "roleFields": {
+      "prompt": "text"
+    },
+    "settingFields": {
+      "duration": "duration_seconds",
+      "promptInfluence": "prompt_influence",
+      "loop": "loop",
+      "outputFormat": "output_format"
+    },
+    "conversions": []
+  },
+  "routePolicy": {
+    "kind": "exact-endpoint",
+    "endpointId": "elevenlabs/sound-effects/v3"
+  },
+  "output": {
+    "datatype": "audio",
+    "decoder": {
+      "id": "audio-url",
+      "version": 1,
+      "field": "audio"
+    }
+  },
+  "approval": {
+    "state": "candidate",
+    "reason": "Sound design approved on 2026-11-13 based on the official fal MCP schema. No paid call."
+  },
+  "evidence": [
+    {
+      "id": "fal-elevenlabs-sound-effects-v3-2026-11-13",
+      "kind": "provider-schema",
+      "sourceUrl": "https://fal.ai/models/elevenlabs/sound-effects/v3/api",
+      "observedOn": "2026-11-13",
+      "responseSha256": "67aa0dcff9c3ffbe9f9fef6c6975ae4e3854114d8d08b1d070d9334883c2f102",
+      "facts": {
+        "capture": "fal MCP get_model_schema envelope",
+        "endpointId": "elevenlabs/sound-effects/v3",
+        "outputField": "audio.url"
+      }
+    }
+  ]
+}

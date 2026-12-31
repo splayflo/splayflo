@@ -1,0 +1,8 @@
+# The root bunfig.toml is only read when Bun runs from the repo root, so the
+# isolation guard and the temporary data paths are repeated here for
+# runs invoked from this package. Prefer `bun run test` at the repo root.
+[test]
+preload = [
+  "../../scripts/assertIsolatedTestRun.ts",
+  "../../scripts/useTempDataPaths.ts",
+]

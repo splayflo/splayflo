@@ -1,0 +1,88 @@
+{
+  "sourceUrl": "https://ai-gateway.vercel.sh/v1/models",
+  "responseSha256": "8e28b2dbdea95c44ea4c3aef36c8696db1e95b28bf4f530ea8278c30b478754d",
+  "observedOn": "2026-10-16",
+  "data": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "object": "model",
+      "created": 1755815280,
+      "released": 1788825600,
+      "owned_by": "deepseek",
+      "name": "DeepSeek V4.1 Flash",
+      "context_window": 1048576,
+      "max_tokens": 32768,
+      "type": "language",
+      "zdr": "some",
+      "no_training": "some",
+      "tags": [
+        "reasoning",
+        "tool-use",
+        "implicit-caching",
+        "vision",
+        "structured-output"
+      ],
+      "regions": [
+        "us"
+      ],
+      "supported_specifications": [
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "supported_parameters": [
+        "max_tokens",
+        "temperature",
+        "stop",
+        "tools",
+        "tool_choice",
+        "reasoning",
+        "include_reasoning",
+        "response_format",
+        "structured_outputs"
+      ],
+      "temperature": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "pricing": {
+        "input": "0.0000003",
+        "output": "0.0000012",
+        "input_cache_read": "0.000000007",
+        "varies_by_provider": true,
+        "fast": {
+          "input": "0.0000006",
+          "output": "0.0000024",
+          "input_cache_read": "0.000000014"
+        },
+        "regional": {
+          "us": {
+            "input": "0.0000003",
+            "output": "0.0000012",
+            "input_cache_read": "0.000000007"
+          }
+        }
+      }
+    }
+  ]
+}

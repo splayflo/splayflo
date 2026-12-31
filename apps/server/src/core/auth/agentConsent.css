@@ -1,0 +1,373 @@
+/* The OAuth document is served without the app shell. Its two schemes mirror
+   UIKit's Schematic stage and glass node surfaces. The public font is the
+   Latin weight file from UIKit's installed @fontsource-variable/google-sans-flex;
+   a stable URL lets the consent page use it independently of Vite's chunks. */
+@font-face {
+  font-family: "Muse Sans";
+  src: url("/fonts/google-sans-flex-latin-wght.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  font-family: "Muse Sans", system-ui, sans-serif;
+  --sky: light-dark(#f4f8fd, #0c2142);
+  --middle: light-dark(#e9eff8, #081530);
+  --deep: light-dark(#dde6f2, #060f20);
+  --bloom: light-dark(rgb(14 165 233 / 12%), rgb(56 189 248 / 12%));
+  --minor: light-dark(rgb(37 99 235 / 4.5%), rgb(120 170 255 / 5%));
+  --major: light-dark(rgb(37 99 235 / 10%), rgb(120 170 255 / 11%));
+  --glass: light-dark(rgb(248 251 255 / 88%), rgb(15 24 40 / 86%));
+  --line: light-dark(rgb(34 62 96 / 16%), rgb(194 218 251 / 15%));
+  --ink: light-dark(#17283b, #eef4fa);
+  --quiet: light-dark(#42576c, #b8c6d6);
+  --accent: light-dark(#0276ac, #64c9ff);
+  --wire: light-dark(#5688ab, #5f92ad);
+  --port: light-dark(#f2f7fb, #0a1626);
+  --button: oklch(0.5403 0.1841 278.28);
+  --button-hover: light-dark(#514ac5, #6460d6);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background-color: var(--middle);
+  background-image:
+    linear-gradient(to right, var(--major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--major) 1px, transparent 1px),
+    linear-gradient(to right, var(--minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--minor) 1px, transparent 1px),
+    radial-gradient(1000px 620px at 30% 0%, var(--bloom), transparent 60%),
+    linear-gradient(165deg, var(--sky), var(--middle) 55%, var(--deep));
+  background-size:
+    144px 144px,
+    144px 144px,
+    36px 36px,
+    36px 36px,
+    auto,
+    auto;
+  background-position:
+    -16px -16px,
+    -16px -16px,
+    -16px -16px,
+    -16px -16px,
+    center,
+    center;
+  color: var(--ink);
+  font-size-adjust: ex-height 0.546;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  font-size: 1.65rem;
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.mark {
+  width: 2.6rem;
+  height: 2.6rem;
+  background: url("/favicon.svg") center / contain no-repeat;
+}
+main {
+  --offset: 5.5rem;
+  --outlet: 3.65rem;
+  --inlet: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 15.75rem) clamp(3rem, 8vw, 7rem) minmax(
+      0,
+      25.75rem
+    );
+  align-items: start;
+  justify-content: center;
+  align-self: center;
+  padding: 1.75rem clamp(1.5rem, 4vw, 3rem) clamp(3rem, 12vh, 7rem);
+}
+.node {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 light-dark(#fff9, #ffffff08),
+    0 4px 12px light-dark(#0001, #0004);
+}
+.account::after,
+.request::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 0.78rem;
+  height: 0.78rem;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--port);
+  box-sizing: border-box;
+}
+.account::after {
+  top: var(--outlet);
+  right: -1px;
+  transform: translate(50%, -50%);
+}
+.request::before {
+  top: var(--inlet);
+  left: -1px;
+  transform: translate(-50%, -50%);
+}
+.wire {
+  height: calc(var(--offset) + var(--outlet) - var(--inlet));
+  margin-top: calc(var(--inlet) + 1px);
+  color: var(--wire);
+}
+.wire svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+.label {
+  font-size: 0.65rem;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.account {
+  margin-top: var(--offset);
+  padding: 1.15rem 1.25rem 1.35rem;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  margin-top: 0.85rem;
+}
+.account-mark {
+  flex: none;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 0.72rem;
+  background-color: #b7ede5;
+  background-image:
+    radial-gradient(ellipse at 0 100%, #137977 0 69%, transparent 70%),
+    radial-gradient(ellipse at 100% 0, #57afab 0 69%, transparent 70%);
+  background-size: 50% 50%;
+  box-shadow: inset 0 0 0 1px #073c421a;
+}
+.identity {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.name,
+.email {
+  display: block;
+}
+.name {
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.email,
+.identity p {
+  font-size: 0.83rem;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.request {
+  --gutter: clamp(1.25rem, 3vw, 1.75rem);
+}
+.request-header,
+.permissions,
+form {
+  padding-inline: var(--gutter);
+}
+.request-header {
+  position: relative;
+  padding-top: 1.6rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.request-header .label {
+  padding-right: 2.75rem;
+}
+.terminal {
+  position: absolute;
+  right: var(--gutter);
+  top: 1.42rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  color: var(--quiet);
+}
+h1 {
+  margin-top: 0.65rem;
+  font-size: clamp(1.8rem, 3.8vw, 2.15rem);
+  line-height: 1.05;
+  font-weight: 660;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.permissions {
+  padding-block: 1.25rem 0.5rem;
+}
+.permissions h2 {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.permissions p {
+  margin-top: 0.45rem;
+  color: var(--quiet);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.permissions p + p {
+  margin-top: 0.85rem;
+}
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+form {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.95rem 1.4rem;
+}
+form + form {
+  border-top: 1px solid var(--line);
+}
+form .permissions,
+label {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+button + .permissions {
+  margin-top: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+label {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+input[type="text"],
+select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background-color: var(--glass);
+  color: var(--ink);
+  font: inherit;
+}
+input[type="checkbox"] {
+  accent-color: var(--button);
+}
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: light-dark(#00000009, #ffffff0c);
+}
+.primary {
+  color: white;
+  border-color: transparent;
+  background: var(--button);
+}
+.primary:hover {
+  background: var(--button-hover);
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 43rem) {
+  main {
+    --mobile-port: 2.5rem;
+    width: min(100%, 29rem);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.8rem 1.25rem 2rem;
+  }
+  .account {
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.9rem 1.2rem;
+  }
+  .person {
+    margin-top: 0.45rem;
+  }
+  .account::after {
+    top: auto;
+    right: auto;
+    bottom: -1px;
+    left: var(--mobile-port);
+    transform: translate(-50%, 50%);
+  }
+  .request::before {
+    top: -1px;
+    left: var(--mobile-port);
+  }
+  .wire {
+    width: 2px;
+    height: 1.65rem;
+    margin: 0 0 0 var(--mobile-port);
+    background: var(--wire);
+  }
+  .wire svg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .mark {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+  .wire {
+    color: CanvasText;
+  }
+  .account::after,
+  .request::before,
+  button {
+    border-color: ButtonText;
+  }
+}
+@media (forced-colors: active) and (max-width: 43rem) {
+  .wire {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

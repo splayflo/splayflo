@@ -1,0 +1,9 @@
+export const CHAT_SEQUENCE_OUT = "chat-sequence-out";
+export const IMAGE_SEQUENCE_IN = "llm-prompt-sequence";
+export const SELECT_IN = "select-in";
+export const SELECT_OUT = "select-out";
+export const SELECT_ITEM_PREFIX = "select-item:";
+export const PAIR_IN = "pair-neighbors-in";
+export const PAIR_OUT = "pair-neighbors-out";
+export const VIDEO_PAIRS_IN = "llm-frame-pairs";
+export const VIDEO_CLIPS_OUT = "llm-sequence-clips";

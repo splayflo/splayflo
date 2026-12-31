@@ -1,0 +1,352 @@
+/* Concept C canvas themes — stage gradients and accent tokens only.
+   Hex → OKLCH converted at this boundary; rgba() alpha blends are kept
+   verbatim. Scheme classes apply to the stage wrapper; `.light` is added
+   alongside a light scheme class. Chrome surfaces use existing uikit glass
+   tokens, not these vars. */
+
+.stage {
+  background: var(--stage);
+}
+
+/* Schematic can also be painted on a host behind an embedded canvas. */
+:root {
+  --schematic-ground-light: #e9eff8;
+  --schematic-ground-dark: #081530;
+  --schematic-stage-light:
+    radial-gradient(
+      1000px 620px at 30% 0%,
+      rgba(14, 165, 233, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(
+      165deg,
+      #f4f8fd 0%,
+      var(--schematic-ground-light) 55%,
+      #dde6f2 100%
+    );
+  --schematic-stage-dark:
+    radial-gradient(
+      1000px 620px at 30% 0%,
+      rgba(56, 189, 248, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(
+      165deg,
+      #0c2142 0%,
+      var(--schematic-ground-dark) 55%,
+      #060f20 100%
+    );
+  --schematic-grid-minor-light: rgba(37, 99, 235, 0.045);
+  --schematic-grid-major-light: rgba(37, 99, 235, 0.1);
+  --schematic-grid-minor-dark: rgba(120, 170, 255, 0.05);
+  --schematic-grid-major-dark: rgba(120, 170, 255, 0.11);
+  /* Marigold fills the playback buttons. The stronger tone serves text and focus. */
+  --schematic-action: #874805;
+  --schematic-action-ink: #352006;
+  --schematic-action-fill: #ffb839;
+  --schematic-action-fill-hover: color-mix(
+    in srgb,
+    var(--schematic-action-fill) 84%,
+    white
+  );
+  --schematic-action-fill-pressed: color-mix(
+    in srgb,
+    var(--schematic-action-fill) 86%,
+    var(--schematic-action-ink)
+  );
+  --schematic-action-hover: color-mix(
+    in srgb,
+    var(--schematic-action) 86%,
+    var(--schematic-ground-dark)
+  );
+  --schematic-action-pressed: color-mix(
+    in srgb,
+    var(--schematic-action) 78%,
+    var(--schematic-ground-dark)
+  );
+  --schematic-ink: #142741;
+  --schematic-muted: #3c526e;
+  --schematic-line: #778ba6;
+  --schematic-hover: #d4e3f3;
+  --schematic-ground: var(--schematic-ground-light);
+  --schematic-lit: #f4f8fd;
+}
+
+/* Explicit source values work in both the host and the sandboxed frame build. */
+:root[data-theme="dark"] {
+  --schematic-action: #ffcf6d;
+  --schematic-action-fill: #ffc454;
+  --schematic-action-hover: color-mix(
+    in srgb,
+    var(--schematic-action) 82%,
+    white
+  );
+  --schematic-ink: #edf5ff;
+  --schematic-muted: #a9bdd7;
+  --schematic-line: #587395;
+  --schematic-hover: #213856;
+  --schematic-ground: var(--schematic-ground-dark);
+  --schematic-lit: #0c2142;
+}
+
+/* Wire (edge) defaults — FlowEdge reads var(--wire)/var(--wire-opacity) with
+   these exact fallbacks, so consumers without canvas themes are unchanged.
+   --wire-halo is the stage-coloured underlay each scheme tints to its own
+   background: a wire that shares both colour and axis with the grid is
+   unreadable without it. */
+:root {
+  --wire: var(--color-border);
+  --wire-opacity: 0.6;
+  --wire-width: 2px;
+  --wire-halo: var(--color-background);
+  --wire-chip: var(--color-background);
+  --wire-halo-width: 2px;
+  /* Chrome surface (top pill, zoom cluster, orb menu, rail tab).
+     Each scheme tints it so the chrome reads as part of the stage instead of
+     neutral glass floating on a tinted canvas. Consumers without a canvas
+     theme fall back to the plain glass tokens. */
+  --chip: var(--color-glass-bg);
+  --chip-border: var(--color-glass-border);
+}
+
+/* A wire takes the hue of the socket it leaves, muted so crossing wires stay
+   traceable without outshining the sockets and cards: 85% of the socket's
+   lightness, 55% of its chroma, 75% opaque. The colour carries the whole paint,
+   so `--wire-opacity` goes to 1 — left alone, the default theme's 0.6 would
+   stack on the alpha and the same wire would be fainter there than on a scheme
+   that paints at 1. `--value()` inlines the socket token, because `@theme
+   inline` emits no runtime variable a class could reference. The class names
+   are built at runtime (`wireColorClass`), so base.css safelists them. */
+@utility wire-socket-* {
+  --wire: oklch(
+    from --value(--color-socket-*) calc(l * 0.85) calc(c * 0.55) h /
+    0.75
+  );
+  --wire-opacity: 1;
+}
+
+/* React Flow renders every edge in its own positioned <svg>, so a hovered wire
+   can be lifted above its neighbours with plain stacking. Without this, an edge
+   drawn later paints over the hovered wire's delete button and the button is
+   both invisible and unclickable wherever two wires cross.
+   `isolation` is what makes this safe: it makes the edge container its own
+   stacking context, so these values compete only with other edges and can never
+   raise a wire above the nodes — which is how a wire ended up painted across a
+   socket. !important because React Flow writes each edge svg's z-index inline,
+   which no stylesheet rule can outrank on specificity alone. */
+.react-flow__edges {
+  isolation: isolate;
+}
+
+.react-flow__edges > svg:has([data-slot="wave-edge"][data-hovered="true"]) {
+  z-index: 6 !important;
+}
+
+/* The wire being dragged paints with the settled wires, under the cards and
+   their sockets. React Flow lifts its connection line to z-index 1001, above
+   every node, so a dragged wire covered the socket it ran into and then slid
+   under that socket the moment it was released. At 0 it paints in document
+   order: after the edges, before the nodes. */
+.react-flow svg.react-flow__connectionline {
+  z-index: 0;
+}
+
+/* ---------- Dark schemes (locked) ---------- */
+
+.scheme-schematic2 {
+  --wire: rgba(148, 163, 184, 0.42);
+  --wire-opacity: 1;
+  --wire-halo: rgba(8, 21, 48, 0.85);
+  --wire-chip: rgb(8, 21, 48);
+  --stage: var(--schematic-stage-dark);
+  --chip: rgba(9, 22, 40, 0.9);
+  --chip-border: rgba(255, 255, 255, 0.1);
+  --accent: oklch(0.754 0.139 232.661);
+  --accent2: oklch(0.663 0.142 239.082);
+  --onaccent: oklch(0.238 0.041 232.184);
+  --faint: oklch(0.537 0.048 258.348);
+}
+
+.scheme-stargaze {
+  --wire: rgba(148, 163, 184, 0.42);
+  --wire-opacity: 1;
+  --wire-halo: rgba(10, 13, 31, 0.85);
+  --wire-chip: rgb(10, 13, 31);
+  --stage:
+    radial-gradient(
+      60% 50% at 20% 10%,
+      rgba(109, 92, 246, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(
+      55% 45% at 85% 90%,
+      rgba(56, 189, 248, 0.08),
+      transparent 65%
+    ), linear-gradient(168deg, #0e1430 0%, #0a0d1f 55%, #070a18 100%);
+  --chip: rgba(14, 19, 40, 0.9);
+  --chip-border: rgba(255, 255, 255, 0.1);
+  --accent: oklch(0.805 0.098 271.868);
+  --accent2: oklch(0.69 0.124 270.979);
+  --onaccent: oklch(0.2 0.058 271.445);
+  --faint: oklch(0.528 0.052 269.821);
+}
+
+.scheme-auroragrid {
+  --wire: rgba(148, 163, 184, 0.42);
+  --wire-opacity: 1;
+  --wire-halo: rgba(9, 19, 36, 0.85);
+  --wire-chip: rgb(9, 19, 36);
+  --stage:
+    radial-gradient(
+      95% 90% at 12% 0%,
+      rgba(139, 92, 246, 0.24),
+      transparent 65%
+    ),
+    radial-gradient(
+      90% 85% at 55% -10%,
+      rgba(45, 212, 191, 0.18),
+      transparent 65%
+    ),
+    radial-gradient(
+      95% 90% at 95% 5%,
+      rgba(96, 165, 250, 0.19),
+      transparent 65%
+    ),
+    radial-gradient(
+      70% 60% at 8% 108%,
+      rgba(45, 212, 191, 0.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      80% 70% at 50% 115%,
+      rgba(139, 92, 246, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 60% at 92% 108%,
+      rgba(96, 165, 250, 0.07),
+      transparent 60%
+    ), linear-gradient(168deg, #0b1830 0%, #091324 55%, #070f1d 100%);
+  --chip: rgba(9, 18, 33, 0.9);
+  --chip-border: rgba(255, 255, 255, 0.1);
+  --accent: oklch(0.754 0.139 232.661);
+  --accent2: oklch(0.663 0.142 239.082);
+  --onaccent: oklch(0.238 0.041 232.184);
+  --faint: oklch(0.547 0.046 263.423);
+}
+
+/* ---------- Shared light wire override ---------- */
+
+/* React Flow also adds `.light` to its inner wrapper. Redeclaring these
+   tokens there would replace the stage's scheme tint for controls only.
+   Keep one-class specificity so the later scheme overrides still win. */
+.stage:where(.light) {
+  --wire: rgba(100, 116, 139, 0.4);
+  --wire-opacity: 1;
+  --chip: rgba(255, 255, 255, 0.72);
+  --chip-border: rgba(17, 28, 55, 0.1);
+}
+
+/* ---------- Light schemes (locked) ---------- */
+
+.scheme-schematiclight {
+  --wire-halo: rgba(233, 239, 248, 0.85);
+  --wire-chip: rgb(233, 239, 248);
+  --stage: var(--schematic-stage-light);
+  --accent: oklch(0.588 0.139 241.966);
+  --accent2: oklch(0.56 0.189 258.246);
+  --faint: oklch(0.525 0.046 260.042);
+}
+
+.scheme-starchart {
+  --wire-halo: rgba(238, 240, 249, 0.85);
+  --wire-chip: rgb(238, 240, 249);
+  --stage:
+    radial-gradient(
+      60% 50% at 20% 10%,
+      rgba(109, 92, 246, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(
+      55% 45% at 85% 90%,
+      rgba(100, 116, 224, 0.08),
+      transparent 65%
+    ), linear-gradient(168deg, #f6f7fc 0%, #eef0f9 55%, #e3e6f3 100%);
+  --accent: oklch(0.6 0.163 274.085);
+  --accent2: oklch(0.51 0.175 274.575);
+  --faint: oklch(0.531 0.06 272.546);
+}
+
+.scheme-auroralight {
+  --wire-halo: rgba(241, 243, 249, 0.85);
+  --wire-chip: rgb(241, 243, 249);
+  --stage:
+    radial-gradient(
+      95% 90% at 12% 0%,
+      rgba(139, 92, 246, 0.13),
+      transparent 65%
+    ),
+    radial-gradient(
+      90% 85% at 55% -10%,
+      rgba(45, 212, 191, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(
+      95% 90% at 95% 5%,
+      rgba(96, 165, 250, 0.11),
+      transparent 65%
+    ),
+    radial-gradient(
+      70% 60% at 8% 108%,
+      rgba(45, 212, 191, 0.05),
+      transparent 60%
+    ),
+    radial-gradient(
+      80% 70% at 50% 115%,
+      rgba(139, 92, 246, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 60% at 92% 108%,
+      rgba(96, 165, 250, 0.05),
+      transparent 60%
+    ), linear-gradient(168deg, #f9fafc 0%, #f1f3f9 55%, #e8ebf3 100%);
+  --accent: oklch(0.588 0.139 241.966);
+  --accent2: oklch(0.56 0.189 258.246);
+  --faint: oklch(0.526 0.043 261.96);
+}
+
+/* Drift: source pigment at separate depths over a quiet petrol/parchment field. */
+/* Drift's --stage is the mist's median colour (DRIFT_DARK, DRIFT_LIGHT): it is
+   what shows before the mist's tiles are built, so they arrive without a jump. */
+.scheme-drift {
+  --bg-base: oklch(0.267 0.049 219.817);
+  --stage: oklch(0.263 0.044 225.9);
+  --chip: oklch(0.267 0.049 219.817 / 0.9);
+  --chip-border: oklch(0.746 0.046 95.983 / 0.14);
+  --wire-halo: oklch(0.267 0.049 219.817 / 0.85);
+  --wire-chip: oklch(0.267 0.049 219.817);
+  --accent: oklch(0.644 0.102 187.384);
+  --accent2: oklch(0.591 0.047 192.282);
+  --onaccent: oklch(0.267 0.049 219.817);
+  --faint: oklch(0.568 0.029 221.899);
+}
+
+.scheme-driftlight {
+  --bg-base: oklch(0.974 0.026 90.095);
+  --stage: oklch(0.943 0.017 103.155);
+  --glass-bg: oklch(0.982 0.015 95 / 0.5);
+  --glass-bg-opaque: oklch(0.982 0.015 95);
+  --glass-bg-heavy: oklch(0.985 0.012 95 / 0.65);
+  --glass-inset-bg: oklch(0.94 0.01 95 / 0.24);
+  --glass-inset-border: oklch(0.84 0.015 95 / 0.22);
+  --glass-raised-bg: oklch(0.994 0.006 95 / 0.75);
+  --node-surface-glass-share: 45%;
+  --chip: oklch(0.974 0.026 90.095 / 0.9);
+  --chip-border: oklch(0.568 0.029 221.899 / 0.16);
+  --wire-halo: oklch(0.974 0.026 90.095 / 0.85);
+  --wire-chip: oklch(0.974 0.026 90.095);
+  --accent: oklch(0.568 0.029 221.899);
+  --accent2: oklch(0.591 0.047 192.282);
+  --faint: oklch(0.568 0.029 221.899);
+}

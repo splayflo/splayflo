@@ -1,0 +1,146 @@
+diff --git a/apps/muse/src/components/Flow/constants.ts b/apps/muse/src/components/Flow/constants.ts
+--- a/apps/muse/src/components/Flow/constants.ts
++++ b/apps/muse/src/components/Flow/constants.ts
+@@ -19,4 +19,5 @@ export const COALESCE_OUT_HANDLE = "coalesce-out";
+ export const MERGE_IN_HANDLE = "merge-in";
+ export const MERGE_OUT_HANDLE = "merge-out";
++export { PALETTE_IMAGE_IN, PALETTE_MARKDOWN_OUT } from "./palette/constants";
+ export const EDIT_VIDEO_IN_HANDLE = "edit-video-in";
+ export const EDIT_VIDEO_OUT_HANDLE = "edit-video-out";
+@@ -112,4 +113,5 @@ export const HANDLE_DATATYPES: Record<string, string> = {
+   [COALESCE_OUT_HANDLE]: "markdown",
+   [MERGE_OUT_HANDLE]: "markdown",
++  [PALETTE_MARKDOWN_OUT]: "markdown",
+   [EDIT_VIDEO_OUT_HANDLE]: "video",
+   [MERGE_VIDEO_OUT_HANDLE]: "video",
+@@ -159,2 +161,3 @@ import { DEFAULT_MODEL_ID } from "@splayflo/models";
+ import { AUDIO_SPEED_OUT, TRIM_OUT } from "@splayflo/uikit";
+ import { MUSE_TEXT_OUTPUT_DATATYPES } from "@splayflo/wire";
++import { PALETTE_MARKDOWN_OUT } from "./palette/constants";
+diff --git a/apps/muse/src/components/Flow/createMuseTextNodeDefinitions.ts b/apps/muse/src/components/Flow/createMuseTextNodeDefinitions.ts
+--- a/apps/muse/src/components/Flow/createMuseTextNodeDefinitions.ts
++++ b/apps/muse/src/components/Flow/createMuseTextNodeDefinitions.ts
+@@ -23,4 +23,5 @@ import {
+   LLM_USER_HANDLE,
+   MERGE_OUT_HANDLE,
++  PALETTE_MARKDOWN_OUT,
+   TEXT_EDITOR_IMPORT_HANDLE,
+   TEXT_EDITOR_OUT_HANDLE,
+@@ -60,4 +61,5 @@ export function createMuseTextNodeDefinitions(
+         valueOutHandles: [
+           MERGE_OUT_HANDLE,
++          PALETTE_MARKDOWN_OUT,
+           CINEMATIC_STYLE_OUT_HANDLE,
+           VIEWER_OUT_HANDLE,
+diff --git a/apps/muse/src/components/Flow/flowRegistry.tsx b/apps/muse/src/components/Flow/flowRegistry.tsx
+--- a/apps/muse/src/components/Flow/flowRegistry.tsx
++++ b/apps/muse/src/components/Flow/flowRegistry.tsx
+@@ -114,4 +114,5 @@ import {
+   OBJECT3D_MODEL_OUT_HANDLE,
+   OBJECT3D_VIEW_OUT_HANDLE,
++  PALETTE_IMAGE_IN,
+   PARALLAX_SCENE_DEPTH_HANDLE,
+   PARALLAX_SCENE_END_FRAME_HANDLE,
+@@ -157,4 +158,5 @@ import {
+ import { createMuseGenerativeAdapter } from "./media/museGenerativeAdapter";
+ import { joinVideos } from "./mergeVideo/joinVideos";
++import { PALETTE_EXTRACTOR_DEFINITION } from "./palette/definition";
+ import { createReplaceCoalesceEntry } from "./replace/createReplaceCoalesceEntry";
+ import { prepareReplaceConnectionGraph } from "./replace/prepareReplaceConnectionGraph";
+@@ -191,4 +193,5 @@ const INPUT_DATATYPES: Record<string, readonly string[]> = {
+   ],
+   [MERGE_IN_HANDLE]: ["markdown"],
++  [PALETTE_IMAGE_IN]: ["image"],
+   [EDIT_VIDEO_IN_HANDLE]: ["video"],
+   [AUDIO_SPEED_AUDIO]: ["audio"],
+@@ -741,4 +744,5 @@ export function createMuseFlowRegistry({
+       },
+       TRIM_DEFINITION,
++      PALETTE_EXTRACTOR_DEFINITION,
+       createCaptureFrameNodeDefinition({
+         resolveSourcePayload: museResolveSourcePayload,
+@@ -867,4 +871,5 @@ export function createMuseFlowRegistry({
+       AUDIO_SPEED_VIDEO,
+       TRIM_IN,
++      PALETTE_IMAGE_IN,
+       CAPTURE_FRAME_IN,
+       IMAGE_UPSCALE_IN_HANDLE,
+diff --git a/apps/muse/src/components/Flow/llm/museResolveSourcePayload.ts b/apps/muse/src/components/Flow/llm/museResolveSourcePayload.ts
+--- a/apps/muse/src/components/Flow/llm/museResolveSourcePayload.ts
++++ b/apps/muse/src/components/Flow/llm/museResolveSourcePayload.ts
+@@ -56,4 +56,5 @@ import {
+   OBJECT3D_MODEL_OUT_HANDLE,
+   OBJECT3D_VIEW_OUT_HANDLE,
++  PALETTE_MARKDOWN_OUT,
+   PARALLAX_SCENE_END_FRAME_HANDLE,
+   PARALLAX_SCENE_OUT_HANDLE,
+@@ -166,4 +167,5 @@ export function museResolveSourcePayload(
+   if (
+     sourceHandle === MERGE_OUT_HANDLE ||
++    sourceHandle === PALETTE_MARKDOWN_OUT ||
+     sourceHandle === CINEMATIC_STYLE_OUT_HANDLE
+   ) {
+diff --git a/apps/muse/src/components/Flow/llm/museResolveViewerPayload.ts b/apps/muse/src/components/Flow/llm/museResolveViewerPayload.ts
+--- a/apps/muse/src/components/Flow/llm/museResolveViewerPayload.ts
++++ b/apps/muse/src/components/Flow/llm/museResolveViewerPayload.ts
+@@ -44,4 +44,5 @@ import {
+   MODEL_VIEW_OUT_HANDLE,
+   OBJECT3D_VIEW_OUT_HANDLE,
++  PALETTE_MARKDOWN_OUT,
+   PARALLAX_SCENE_END_FRAME_HANDLE,
+   PARALLAX_SCENE_OUT_HANDLE,
+@@ -108,4 +109,5 @@ export function createMuseResolveViewerPayload(
+       sourceHandle === CAMERA_PATH_TEXT_OUT_HANDLE ||
+       sourceHandle === CAMERA_MOVE_TEXT_OUT_HANDLE ||
++      sourceHandle === PALETTE_MARKDOWN_OUT ||
+       sourceHandle === COMPOSE_DIRECTIONS_OUT_HANDLE
+     ) {
+diff --git a/apps/server/src/domains/muse/agentAccess/graph/paletteCatalog.test.ts b/apps/server/src/domains/muse/agentAccess/graph/paletteCatalog.test.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/domains/muse/agentAccess/graph/paletteCatalog.test.ts
+@@ -0,0 +1,44 @@
++import { expect, test } from "bun:test";
++import {
++  agentCard,
++  cardSettings,
++  catalogConnection,
++  catalogSingle,
++} from "./agentCatalog";
++
++const kind = "paletteExtractor";
++const input = "palette-image-in";
++const output = "palette-markdown-out";
++
++test("the agent catalog exposes the count and keeps computed output local", () => {
++  const card = agentCard(kind);
++  if (!card) {
++    throw new Error(
++      "Rebuild the agent catalog with Palette Extractor registered."
++    );
++  }
++  expect(cardSettings(card)).toContain("swatchCount");
++  expect(card.state.swatchCount).toBe(5);
++  expect(card.localKeys).toContain("value");
++  expect(card.state).not.toHaveProperty("value");
++  expect(card.outputs).toContainEqual(
++    expect.objectContaining({ handle: output, datatype: "markdown" })
++  );
++});
++
++test("agents can connect one image and route the result as text", () => {
++  expect(catalogSingle(kind, input)).toBe(true);
++  for (const [handle, allowed] of Object.entries({
++    "media-image-out": true,
++    "media-video-out": false,
++    "media-audio-out": false,
++  })) {
++    expect(catalogConnection("media", handle, kind, input)).toBe(allowed);
++  }
++  expect(catalogConnection(kind, output, "viewer", "viewer-data")).toBe(true);
++  expect(catalogConnection(kind, output, "merge", "merge-in")).toBe(true);
++  expect(
++    catalogConnection(kind, output, "textEditor", "text-editor-import")
++  ).toBe(true);
++  expect(catalogConnection(kind, output, kind, input)).toBe(false);
++});

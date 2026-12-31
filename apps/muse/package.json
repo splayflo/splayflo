@@ -1,0 +1,37 @@
+{
+  "name": "@splayflo/muse",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "PUBLIC_MUSE_LOCAL_AUTH=1 PUBLIC_API_BASE_URL='' vite build && bun --no-install ../../scripts/collectNotices.ts muse"
+  },
+  "dependencies": {
+    "@nanostores/persistent": "^1.2.0",
+    "@nanostores/react": "catalog:",
+    "@radix-ui/colors": "catalog:",
+    "@splayflo/flow": "workspace:*",
+    "@splayflo/models": "workspace:*",
+    "@splayflo/sync": "workspace:*",
+    "@splayflo/uikit": "workspace:*",
+    "@splayflo/wire": "workspace:*",
+    "@tailwindcss/vite": "^4.1.6",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "^1.95.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@xyflow/react": "catalog:",
+    "mediabunny": "catalog:",
+    "nanostores": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "^4.1.6"
+  },
+  "devDependencies": {
+    "@tanstack/router-plugin": "^1.95.0",
+    "@vitejs/plugin-react": "catalog:",
+    "bun-types": "catalog:",
+    "vite": "catalog:",
+    "vite-tsconfig-paths": "catalog:"
+  }
+}

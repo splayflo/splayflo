@@ -1,0 +1,1 @@
+export const FLOW_CHAT_HISTORY_SCHEMA_VERSION = 1;

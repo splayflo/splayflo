@@ -1,0 +1,47 @@
+SplayFlo source credits
+
+The MIT License in LICENSE covers SplayFlo code owned by Alex Golovanov.
+Third-party materials keep their own terms. Keep THIRD_PARTY_LICENSES.json
+and UPSTREAM_NOTICES.json with each build. The second file supplies terms
+and credits from upstream sources for specific package versions. See
+THIRD_PARTY_NOTICES.md in the source checkout for distribution checks.
+
+Depth rendering and mock depth maps
+
+The Muse editor, Page viewer and mock server use the Spectral color stops
+from ColorBrewer via Matplotlib. The 11 colors are scaled to sRGB bytes
+and interpolated between stops. Keep the credits and terms in
+notices/Spectral with each build.
+
+Muse editor
+
+The color names are adapted from Randall Munroe's 2010 xkcd color survey.
+The source identifies the list as CC0. The adaptation changes some
+spellings and omits some entries. See notices/ColorNames/CC0-1.0.txt
+and https://xkcd.com/color/rgb.txt.
+
+Depth Light uses cumulative sums to smooth depth bands. A design reference
+was Dominik Fojcik's Relighting Images demo for Codrops. The earlier demo
+port has been replaced. The reference credit and demo terms are retained
+in notices/DepthLight/Codrops.txt and https://tympanus.net/codrops/licensing/.
+
+Muse editor and server
+
+The Yjs 13.6.33 undo and redo patch credits Shyu-x, yjs/yjs pull request
+810, revision ea4383f846f039b146160cbfbb1e992f5419249e. The source
+checkout includes the patch. See https://github.com/yjs/yjs/pull/810.
+
+Mediabunny is also used by the server's media worker. The TypeScript source
+is in the src directory of the npm package mediabunny@1.61.3. After the
+frozen install, see node_modules/mediabunny/src in the source checkout.
+The package includes the Mozilla Public License 2.0 in LICENSE.
+The same source files are available at
+https://github.com/Vanilagy/mediabunny/tree/9d36fc5779b254904bc609e66f2cd80ed8390b4b/src
+
+/*!
+ * Copyright (c) 2026-present, Vanilagy and contributors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */

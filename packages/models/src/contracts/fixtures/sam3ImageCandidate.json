@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "contractId": "fal:fal-ai/sam-3/image#segment",
+  "modelRef": "fal:fal-ai/sam-3/image",
+  "operationId": "segment",
+  "revision": 3,
+  "fingerprint": "sha256:b5b4118aebccaac84cabf3174be725d43c4a3e8c4ab08fb8f03e367c77e946d4",
+  "profileRefs": [],
+  "selectionPolicy": {
+    "outputs": [
+      {
+        "modality": "image",
+        "defaultOperationId": "segment",
+        "imageOperationId": "segment"
+      }
+    ]
+  },
+  "strategy": {
+    "id": "single-image",
+    "version": 1
+  },
+  "inputs": {
+    "sourceImage": {
+      "datatype": "image",
+      "shape": "scalar",
+      "minCount": 1,
+      "maxCount": {
+        "kind": "known",
+        "value": 1
+      }
+    }
+  },
+  "textPolicy": {
+    "kind": "prompt",
+    "requirement": "optional",
+    "context": "reject",
+    "composerVersion": 1,
+    "blank": "empty-string"
+  },
+  "constraints": {
+    "sourceImage": {
+      "provider": {
+        "mimeTypes": {
+          "kind": "unknown"
+        },
+        "maxBytes": {
+          "kind": "unknown"
+        },
+        "rawDimensions": {
+          "kind": "unknown"
+        }
+      },
+      "application": {
+        "mimeTypes": {
+          "kind": "known",
+          "value": ["image/jpeg", "image/png", "image/webp"]
+        },
+        "maxBytes": {
+          "kind": "known",
+          "value": 25165824
+        }
+      }
+    },
+    "request": {
+      "scope": "application",
+      "maxBytes": {
+        "kind": "known",
+        "value": 37748736
+      }
+    }
+  },
+  "settings": {
+    "applyMask": {
+      "type": "boolean",
+      "values": [false],
+      "default": {
+        "kind": "value",
+        "value": false
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    },
+    "multipleMasks": {
+      "type": "boolean",
+      "values": [false, true],
+      "default": {
+        "kind": "value",
+        "value": false
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    },
+    "outputFormat": {
+      "type": "string",
+      "values": ["png"],
+      "default": {
+        "kind": "value",
+        "value": "png"
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    },
+    "maxMasks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": {
+        "kind": "value",
+        "value": 32
+      },
+      "allowedOrigins": ["explicit", "operation-default"],
+      "minimumScope": "provider",
+      "maximumScope": "provider"
+    },
+    "includeScores": {
+      "type": "boolean",
+      "values": [false, true],
+      "default": {
+        "kind": "value",
+        "value": true
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    },
+    "includeBoxes": {
+      "type": "boolean",
+      "values": [false, true],
+      "default": {
+        "kind": "value",
+        "value": true
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    }
+  },
+  "binding": {
+    "codec": "fal-json",
+    "version": 1,
+    "endpointId": "fal-ai/sam-3/image",
+    "roleFields": {
+      "sourceImage": "image_url",
+      "prompt": "prompt"
+    },
+    "settingFields": {
+      "applyMask": "apply_mask",
+      "multipleMasks": "return_multiple_masks",
+      "outputFormat": "output_format",
+      "maxMasks": "max_masks",
+      "includeScores": "include_scores",
+      "includeBoxes": "include_boxes"
+    },
+    "conversions": [],
+    "guidanceFields": {
+      "points": "point_prompts",
+      "boxes": "box_prompts"
+    }
+  },
+  "routePolicy": {
+    "kind": "exact-endpoint",
+    "endpointId": "fal-ai/sam-3/image"
+  },
+  "output": {
+    "datatype": "image",
+    "decoder": {
+      "id": "mask-candidates",
+      "version": 1,
+      "field": "masks"
+    }
+  },
+  "approval": {
+    "state": "candidate",
+    "reason": "Captured official schema, exact single-mask contract and no paid call in implementation"
+  },
+  "evidence": [
+    {
+      "id": "sam3-guidance-schema-2026-11-05",
+      "kind": "provider-schema",
+      "sourceUrl": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/sam-3/image",
+      "observedOn": "2026-11-05",
+      "responseSha256": "afb8526dcd4943c66b4445c2ea6dc7752d71899e60c9e37d1b7c02edeba3988d",
+      "facts": {
+        "required": ["image_url"],
+        "promptDefault": "wheel",
+        "pointFields": ["x", "y", "label", "object_id"],
+        "boxFields": ["x_min", "y_min", "x_max", "y_max", "object_id"],
+        "maxMasks": 32,
+        "outputField": "masks",
+        "metadata": ["scores", "boxes", "metadata"],
+        "applicationPolicy": "Blank prompt encoded explicitly to override wheel; prompt or source-bound spatial guidance required. Primary image previews mask 0; candidates API retains every mask."
+      }
+    }
+  ]
+}

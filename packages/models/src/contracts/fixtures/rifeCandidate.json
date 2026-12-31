@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "contractId": "fal:fal-ai/rife/video#interpolate",
+  "modelRef": "fal:fal-ai/rife/video",
+  "operationId": "interpolate",
+  "revision": 1,
+  "fingerprint": "sha256:07403a3513367acae878a0b219058d61ebe8e9135c9e9d4abc992a3d9e78c345",
+  "profileRefs": [],
+  "selectionPolicy": {
+    "outputs": [
+      {
+        "modality": "video",
+        "defaultOperationId": "interpolate"
+      }
+    ]
+  },
+  "strategy": {
+    "id": "single-video",
+    "version": 1
+  },
+  "inputs": {
+    "sourceVideo": {
+      "datatype": "video",
+      "shape": "scalar",
+      "minCount": 1,
+      "maxCount": {
+        "kind": "known",
+        "value": 1
+      }
+    }
+  },
+  "textPolicy": {
+    "kind": "none"
+  },
+  "constraints": {
+    "sourceVideo": {
+      "provider": {
+        "mimeTypes": {
+          "kind": "unknown"
+        },
+        "maxBytes": {
+          "kind": "unknown"
+        }
+      },
+      "application": {
+        "mimeTypes": {
+          "kind": "known",
+          "value": ["video/mp4"]
+        },
+        "maxBytes": {
+          "kind": "known",
+          "value": 62914560
+        }
+      }
+    },
+    "request": {
+      "scope": "application",
+      "maxBytes": {
+        "kind": "known",
+        "value": 67108864
+      }
+    }
+  },
+  "settings": {
+    "framesBetween": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "minimumScope": "provider",
+      "maximumScope": "provider",
+      "values": [1, 2, 3, 4],
+      "default": {
+        "kind": "value",
+        "value": 2
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    },
+    "loop": {
+      "type": "boolean",
+      "default": {
+        "kind": "value",
+        "value": false
+      },
+      "allowedOrigins": ["explicit", "operation-default"]
+    }
+  },
+  "binding": {
+    "codec": "fal-json",
+    "version": 1,
+    "endpointId": "fal-ai/rife/video",
+    "roleFields": {
+      "sourceVideo": "video_url"
+    },
+    "settingFields": {
+      "framesBetween": "num_frames",
+      "loop": "loop"
+    },
+    "conversions": []
+  },
+  "routePolicy": {
+    "kind": "exact-endpoint",
+    "endpointId": "fal-ai/rife/video"
+  },
+  "output": {
+    "datatype": "video",
+    "decoder": {
+      "id": "video-url",
+      "version": 1
+    }
+  },
+  "approval": {
+    "state": "candidate",
+    "reason": "Captured fal schema 2026-10-06; conformance case and grant in REVIEWED_CONTRACTS; no real provider run yet"
+  },
+  "evidence": [
+    {
+      "id": "schema-2026-10-06",
+      "kind": "provider-schema",
+      "sourceUrl": "https://api.fal.ai/v1/models?endpoint_id=fal-ai%2Frife%2Fvideo&expand=openapi-3.0",
+      "observedOn": "2026-10-06",
+      "responseSha256": "5cfdb739fe2a23da5c9b3664ed606d0da3a1c42511f61b9e306ae6c401cd693d",
+      "facts": {
+        "endpoint": "fal-ai/rife/video",
+        "inputRequired": ["video_url"],
+        "inputPropertyNames": [
+          "fps",
+          "loop",
+          "num_frames",
+          "use_calculated_fps",
+          "use_scene_detection",
+          "video_url"
+        ],
+        "numFrames": {
+          "minimum": 1,
+          "maximum": 4,
+          "default": 1,
+          "meaning": "frames generated between input frames"
+        },
+        "loopDefault": false,
+        "useCalculatedFpsDefault": true,
+        "useSceneDetectionDefault": false,
+        "outputRequired": ["video"],
+        "outputVideoField": "video",
+        "providerVideoLimitsPublished": false
+      }
+    },
+    {
+      "id": "application-video-input-policy-v1",
+      "kind": "application-source",
+      "paths": [
+        "apps/server/src/domains/muse/constants.ts",
+        "packages/wire/src/constants.ts"
+      ],
+      "facts": {
+        "maxInputVideoBytes": 62914560,
+        "maxRequestBytes": 67108864,
+        "allowedMimes": ["video/mp4"]
+      }
+    }
+  ]
+}

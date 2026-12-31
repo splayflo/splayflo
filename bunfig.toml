@@ -1,0 +1,6 @@
+[test]
+preload = [
+  "./scripts/assertIsolatedTestRun.ts",
+  "./scripts/useTempDataPaths.ts",
+  "./scripts/registerDomForUiTests.ts",
+]

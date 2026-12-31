@@ -1,0 +1,3213 @@
+[
+  {
+    "kind": "media",
+    "title": "Media",
+    "sizeHint": {
+      "width": 384,
+      "height": 549
+    },
+    "inputs": [],
+    "outputs": [
+      {
+        "handle": "media-image-out",
+        "label": "media-image-out",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "media-audio-out",
+        "label": "media-audio-out",
+        "datatype": "audio",
+        "targets": [
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "audioSpeed/audio-speed-audio",
+          "trim/trim-in",
+          "viewer/viewer-data"
+        ]
+      },
+      {
+        "handle": "media-video-out",
+        "label": "media-video-out",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [],
+    "state": {
+      "kind": "media",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Pick, drop, or paste an image, audio, or video file; outputs it downstream.",
+      "media": null
+    },
+    "settings": []
+  },
+  {
+    "kind": "object3d",
+    "title": "3D Object",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [],
+    "outputs": [
+      {
+        "handle": "object3d-view-out",
+        "label": "object3d-view-out",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "object3d-model-out",
+        "label": "object3d-model-out",
+        "datatype": "model3d",
+        "targets": [
+          "modelView/model-view-in"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "viewRender",
+      "viewRenderKey",
+      "viewNotes",
+      "viewCrop"
+    ],
+    "state": {
+      "kind": "object3d",
+      "name": "",
+      "nameCleared": false,
+      "view": {
+        "azimuth": 30,
+        "elevation": 15,
+        "lens": 50
+      },
+      "look": {
+        "light": "studio",
+        "shading": "textured",
+        "cavity": true,
+        "occlusion": true
+      },
+      "model": null
+    },
+    "settings": [
+      "view",
+      "look"
+    ]
+  },
+  {
+    "kind": "llmText",
+    "title": "Generate Text",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "llm-data",
+        "single": false
+      },
+      {
+        "handle": "llm-system",
+        "single": true
+      },
+      {
+        "handle": "llm-user",
+        "single": true
+      },
+      {
+        "handle": "llm-model",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "llm-out",
+        "label": "llm-out",
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "reduce/reduce-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [
+      "systemPrompt",
+      "userPrompt"
+    ],
+    "localKeys": [
+      "media",
+      "settingsOpen"
+    ],
+    "state": {
+      "kind": "llmText",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Generate text.",
+      "modelRef": "vercel:google/gemini-3.1-pro-preview",
+      "settings": {},
+      "runId": 0,
+      "runCount": 1,
+      "jobIds": []
+    },
+    "settings": [
+      "modelRef",
+      "model",
+      "settings",
+      "settingIntent",
+      "runCount",
+      "labeledReferences"
+    ]
+  },
+  {
+    "kind": "chat",
+    "title": "Chat",
+    "dynamicTargets": [
+      "llmText/llm-data",
+      "llmText/llm-system",
+      "llmText/llm-user",
+      "chat/chat-in",
+      "chat/chat-context",
+      "llmImage/llm-data",
+      "llmImage/llm-system",
+      "llmImage/llm-user",
+      "llmVideo/llm-data",
+      "llmVideo/llm-system",
+      "llmVideo/llm-user",
+      "llmAudio/llm-data",
+      "llmAudio/llm-system",
+      "llmAudio/llm-user",
+      "model3d/model3d-prompt",
+      "coalesce/coalesce-primary",
+      "coalesce/coalesce-fallback",
+      "merge/merge-in",
+      "textEditor/text-editor-import",
+      "viewer/viewer-data"
+    ],
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "chat-in",
+        "single": false
+      },
+      {
+        "handle": "chat-context",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "chat-sequence-out",
+        "label": "chat-sequence-out",
+        "datatype": "prompt-sequence",
+        "targets": [
+          "llmImage/llm-data"
+        ]
+      }
+    ],
+    "fragments": [
+      "contextPrompt"
+    ],
+    "localKeys": [
+      "draft"
+    ],
+    "state": {
+      "kind": "chat",
+      "modelRef": "vercel:openai/gpt-6.2-sol",
+      "settings": {
+        "effort": "medium"
+      },
+      "promptLinks": {}
+    },
+    "settings": [
+      "modelRef",
+      "settings"
+    ]
+  },
+  {
+    "kind": "llmImage",
+    "title": "Generate Image",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "llm-data",
+        "single": false
+      },
+      {
+        "handle": "llm-system",
+        "single": true
+      },
+      {
+        "handle": "llm-user",
+        "single": true
+      },
+      {
+        "handle": "llm-model",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "llm-out",
+        "label": "llm-out",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "reduce/reduce-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [
+      "systemPrompt",
+      "userPrompt"
+    ],
+    "localKeys": [
+      "media",
+      "settingsOpen"
+    ],
+    "state": {
+      "kind": "llmImage",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Generate an image.",
+      "modelRef": "fal:microsoft/mai-image-2.7/flash",
+      "settings": {},
+      "runId": 0,
+      "runCount": 1,
+      "jobIds": []
+    },
+    "settings": [
+      "modelRef",
+      "model",
+      "settings",
+      "settingIntent",
+      "runCount",
+      "labeledReferences",
+      "cardLayout"
+    ]
+  },
+  {
+    "kind": "llmVideo",
+    "title": "Generate Video",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "llm-data",
+        "single": false
+      },
+      {
+        "handle": "llm-system",
+        "single": true
+      },
+      {
+        "handle": "llm-user",
+        "single": true
+      },
+      {
+        "handle": "llm-model",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "llm-out",
+        "label": "Result",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "reduce/reduce-in",
+          "viewer/viewer-data"
+        ]
+      },
+      {
+        "handle": "llm-sequence-clips",
+        "label": "Ordered clips",
+        "datatype": "video-collection",
+        "targets": [
+          "mergeVideo/merge-video-in",
+          "reduce/reduce-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [
+      "systemPrompt",
+      "userPrompt"
+    ],
+    "localKeys": [
+      "media",
+      "settingsOpen"
+    ],
+    "state": {
+      "kind": "llmVideo",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Generate a video.",
+      "modelRef": "fal:minimax/h3-max-turbo",
+      "settings": {},
+      "runId": 0,
+      "runCount": 1,
+      "jobIds": []
+    },
+    "settings": [
+      "modelRef",
+      "model",
+      "settings",
+      "settingIntent",
+      "runCount",
+      "labeledReferences",
+      "cardLayout",
+      "sequencePairPrompts",
+      "clipTake",
+      "clipOverrides"
+    ]
+  },
+  {
+    "kind": "llmAudio",
+    "title": "Generate Sound",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "llm-data",
+        "single": false
+      },
+      {
+        "handle": "llm-system",
+        "single": true
+      },
+      {
+        "handle": "llm-user",
+        "single": true
+      },
+      {
+        "handle": "llm-model",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "llm-out",
+        "label": "llm-out",
+        "datatype": "audio",
+        "targets": [
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "audioSpeed/audio-speed-audio",
+          "trim/trim-in",
+          "reduce/reduce-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [
+      "systemPrompt",
+      "userPrompt"
+    ],
+    "localKeys": [
+      "media",
+      "settingsOpen"
+    ],
+    "state": {
+      "kind": "llmAudio",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Generate a sound effect.",
+      "modelRef": "fal:elevenlabs/sound-effects/v3",
+      "settings": {},
+      "runId": 0,
+      "runCount": 1,
+      "jobIds": []
+    },
+    "settings": [
+      "modelRef",
+      "model",
+      "settings",
+      "settingIntent",
+      "runCount",
+      "labeledReferences",
+      "audioTakeChoices",
+      "sunoMusicStyle",
+      "sunoSoundsDescription",
+      "sunoMusicSettings",
+      "sunoSoundsSettings"
+    ]
+  },
+  {
+    "kind": "replace",
+    "title": "Replace",
+    "sizeHint": {
+      "width": 624,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "replace-in",
+        "single": false
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "replace-out",
+        "label": "replace-out",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "reduce/reduce-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media"
+    ],
+    "state": {
+      "kind": "replace",
+      "name": "",
+      "nameCleared": false,
+      "setup": {
+        "source": null,
+        "regions": [],
+        "pairs": []
+      },
+      "modelRef": ""
+    },
+    "settings": [
+      "setup",
+      "modelRef",
+      "resolution"
+    ]
+  },
+  {
+    "kind": "videoUpscale",
+    "title": "Upscale Video",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "video-upscale-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "video-upscale-out",
+        "label": "video-upscale-out",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media"
+    ],
+    "state": {
+      "kind": "videoUpscale",
+      "name": "",
+      "nameCleared": false,
+      "modelRef": "fal:fal-ai/bytedance-upscaler/upscale/video",
+      "settings": {}
+    },
+    "settings": [
+      "settings",
+      "modelRef"
+    ]
+  },
+  {
+    "kind": "imageUpscale",
+    "title": "Upscale Image",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "image-upscale-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "image-upscale-out",
+        "label": "image-upscale-out",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "reduce/reduce-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media"
+    ],
+    "state": {
+      "kind": "imageUpscale",
+      "name": "",
+      "nameCleared": false,
+      "modelRef": "fal:fal-ai/seedvr/upscale/image",
+      "settings": {},
+      "runCount": 1
+    },
+    "settings": [
+      "settings",
+      "modelRef",
+      "runCount"
+    ]
+  },
+  {
+    "kind": "segmentImage",
+    "title": "Segment Image",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "segment-image-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "segment-image-mask",
+        "label": "Mask",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "reduce/reduce-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "segment-image-cutout",
+        "label": "Cutout",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "reduce/reduce-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "segmentCutout"
+    ],
+    "state": {
+      "kind": "segmentImage",
+      "name": "",
+      "object": ""
+    },
+    "settings": [
+      "object"
+    ]
+  },
+  {
+    "kind": "model3d",
+    "title": "3D Model",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "model3d-in",
+        "single": true
+      },
+      {
+        "handle": "model3d-prompt",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "model3d-out",
+        "label": "model3d-out",
+        "datatype": "model3d",
+        "targets": [
+          "modelView/model-view-in"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media"
+    ],
+    "state": {
+      "kind": "model3d",
+      "name": "",
+      "nameCleared": false,
+      "modelRef": "fal:fal-ai/sam-3/3d-objects",
+      "settings": {},
+      "meshySettings": {}
+    },
+    "settings": [
+      "modelRef",
+      "settings",
+      "meshySettings"
+    ]
+  },
+  {
+    "kind": "coalesce",
+    "title": "Coalesce",
+    "sizeHint": {
+      "width": 288,
+      "height": 260
+    },
+    "inputs": [
+      {
+        "handle": "coalesce-primary",
+        "single": true
+      },
+      {
+        "handle": "coalesce-fallback",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "coalesce-out",
+        "label": "coalesce-out",
+        "variations": {
+          "prompt-sequence/newest": [],
+          "prompt-sequence/all": [],
+          "image-collection/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "select/select-in",
+            "pairNeighbors/pair-neighbors-in",
+            "viewer/viewer-data"
+          ],
+          "image-collection/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "select/select-in",
+            "pairNeighbors/pair-neighbors-in",
+            "viewer/viewer-data"
+          ],
+          "frame-pairs/newest": [],
+          "frame-pairs/all": [],
+          "video-collection/newest": [
+            "mergeVideo/merge-video-in",
+            "viewer/viewer-data"
+          ],
+          "video-collection/all": [
+            "mergeVideo/merge-video-in",
+            "viewer/viewer-data"
+          ],
+          "image/newest": [
+            "llmText/llm-data",
+            "chat/chat-in",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "replace/replace-in",
+            "imageUpscale/image-upscale-in",
+            "segmentImage/segment-image-in",
+            "model3d/model3d-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "parallaxScene/parallax-scene-in",
+            "parallaxScene/parallax-scene-depth",
+            "parallaxScene/parallax-scene-objects",
+            "depthLight/depth-light-picture",
+            "depthLight/depth-light-depth",
+            "imageTransition/image-transition-in",
+            "compose/compose-in",
+            "select/select-in",
+            "cameraPath/camera-path-image",
+            "cameraMove/camera-move-image",
+            "cinematicStyle/cinematic-style-refs",
+            "viewer/viewer-data",
+            "depthPreview/original",
+            "depthPreview/depth",
+            "webPage/web-page-picture",
+            "webPage/web-page-depth"
+          ],
+          "image/all": [
+            "llmText/llm-data",
+            "chat/chat-in",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "replace/replace-in",
+            "imageUpscale/image-upscale-in",
+            "segmentImage/segment-image-in",
+            "model3d/model3d-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "parallaxScene/parallax-scene-in",
+            "parallaxScene/parallax-scene-depth",
+            "parallaxScene/parallax-scene-objects",
+            "depthLight/depth-light-picture",
+            "depthLight/depth-light-depth",
+            "imageTransition/image-transition-in",
+            "compose/compose-in",
+            "select/select-in",
+            "cameraPath/camera-path-image",
+            "cameraMove/camera-move-image",
+            "cinematicStyle/cinematic-style-refs",
+            "viewer/viewer-data",
+            "depthPreview/original",
+            "depthPreview/depth",
+            "webPage/web-page-picture",
+            "webPage/web-page-depth"
+          ],
+          "audio/newest": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "viewer/viewer-data"
+          ],
+          "audio/all": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "viewer/viewer-data"
+          ],
+          "video/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "viewer/viewer-data"
+          ],
+          "video/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "viewer/viewer-data"
+          ],
+          "markdown/newest": [
+            "llmText/llm-data",
+            "llmText/llm-system",
+            "llmText/llm-user",
+            "chat/chat-in",
+            "chat/chat-context",
+            "llmImage/llm-data",
+            "llmImage/llm-system",
+            "llmImage/llm-user",
+            "llmVideo/llm-data",
+            "llmVideo/llm-system",
+            "llmVideo/llm-user",
+            "llmAudio/llm-data",
+            "llmAudio/llm-system",
+            "llmAudio/llm-user",
+            "model3d/model3d-prompt",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "merge/merge-in",
+            "textEditor/text-editor-import",
+            "viewer/viewer-data"
+          ],
+          "markdown/all": [
+            "llmText/llm-data",
+            "llmText/llm-system",
+            "llmText/llm-user",
+            "chat/chat-in",
+            "chat/chat-context",
+            "llmImage/llm-data",
+            "llmImage/llm-system",
+            "llmImage/llm-user",
+            "llmVideo/llm-data",
+            "llmVideo/llm-system",
+            "llmVideo/llm-user",
+            "llmAudio/llm-data",
+            "llmAudio/llm-system",
+            "llmAudio/llm-user",
+            "model3d/model3d-prompt",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "merge/merge-in",
+            "textEditor/text-editor-import",
+            "viewer/viewer-data"
+          ],
+          "model3d/newest": [
+            "modelView/model-view-in"
+          ],
+          "model3d/all": [
+            "modelView/model-view-in"
+          ],
+          "any/newest": [],
+          "any/all": [],
+          "cameraPath/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data"
+          ],
+          "cameraPath/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data"
+          ]
+        },
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "value",
+      "datatype"
+    ],
+    "state": {
+      "kind": "coalesce",
+      "name": "",
+      "nameCleared": false
+    },
+    "settings": []
+  },
+  {
+    "kind": "merge",
+    "title": "Text Merge",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "merge-in",
+        "single": false
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "merge-out",
+        "label": "merge-out",
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "value",
+      "datatype"
+    ],
+    "state": {
+      "kind": "merge",
+      "name": "",
+      "nameCleared": false,
+      "separator": "blank-line",
+      "customSeparator": ""
+    },
+    "settings": [
+      "separator",
+      "customSeparator"
+    ]
+  },
+  {
+    "kind": "mergeVideo",
+    "title": "Merge Video",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "merge-video-in",
+        "single": false
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "merge-video-out",
+        "label": "merge-video-out",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "renderKey"
+    ],
+    "state": {
+      "kind": "mergeVideo",
+      "name": "",
+      "nameCleared": false,
+      "seamless": true,
+      "loop": true
+    },
+    "settings": [
+      "seamless",
+      "loop"
+    ]
+  },
+  {
+    "kind": "editVideo",
+    "title": "Edit Video",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "edit-video-in",
+        "single": false
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "edit-video-out",
+        "label": "edit-video-out",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "renderKey"
+    ],
+    "state": {
+      "kind": "editVideo",
+      "name": "",
+      "nameCleared": false,
+      "seamless": false,
+      "loop": false,
+      "edits": {},
+      "editAudio": {
+        "version": 1,
+        "soundtrack": null,
+        "effects": []
+      }
+    },
+    "settings": [
+      "seamless",
+      "loop",
+      "edits",
+      "editAudio",
+      "editTimeline"
+    ]
+  },
+  {
+    "kind": "parallaxScene",
+    "title": "Parallax Scene",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "parallax-scene-in",
+        "single": false
+      },
+      {
+        "handle": "parallax-scene-depth",
+        "single": true
+      },
+      {
+        "handle": "parallax-scene-objects",
+        "single": false
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "parallax-scene-out",
+        "label": "Video",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      },
+      {
+        "handle": "parallax-scene-start-frame",
+        "label": "Start frame",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "parallax-scene-end-frame",
+        "label": "End frame",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "renderKey",
+      "frames",
+      "framesKey"
+    ],
+    "state": {
+      "kind": "parallaxScene",
+      "name": "",
+      "nameCleared": false,
+      "move": {
+        "version": 3,
+        "aspect": "auto",
+        "resolution": "720p",
+        "fps": 30,
+        "duration": 7,
+        "easing": "cruise",
+        "ramp": 1,
+        "loop": "once",
+        "paintingLens": 20,
+        "nearest": 5,
+        "farthest": 8.3,
+        "camera": {
+          "start": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "aimX": 0,
+            "aimY": 0,
+            "zoom": 1
+          },
+          "end": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "aimX": 0,
+            "aimY": 0,
+            "zoom": 1
+          }
+        }
+      },
+      "depthConvention": "marigold-spectral"
+    },
+    "settings": [
+      "move",
+      "depthConvention"
+    ]
+  },
+  {
+    "kind": "depthLight",
+    "title": "Depth Light",
+    "sizeHint": {
+      "width": 416,
+      "height": 1440
+    },
+    "inputs": [
+      {
+        "handle": "depth-light-picture",
+        "single": true
+      },
+      {
+        "handle": "depth-light-depth",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "depth-light-out",
+        "label": "Video",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      },
+      {
+        "handle": "depth-light-start-frame",
+        "label": "Start frame",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "depth-light-end-frame",
+        "label": "End frame",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "renderKey",
+      "frames",
+      "framesKey"
+    ],
+    "state": {
+      "kind": "depthLight",
+      "name": "",
+      "nameCleared": false,
+      "lighting": null,
+      "depthConvention": "marigold-spectral"
+    },
+    "settings": [
+      "lighting",
+      "depthConvention"
+    ]
+  },
+  {
+    "kind": "imageTransition",
+    "title": "Image Transition",
+    "sizeHint": {
+      "width": 380,
+      "height": 720
+    },
+    "inputs": [
+      {
+        "handle": "image-transition-in",
+        "single": false
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "image-transition-out",
+        "label": "Video",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      },
+      {
+        "handle": "image-transition-start-frame",
+        "label": "Start frame",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "image-transition-end-frame",
+        "label": "End frame",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "renderKey",
+      "frames",
+      "framesKey"
+    ],
+    "state": {
+      "kind": "imageTransition",
+      "name": "",
+      "nameCleared": false,
+      "scene": null
+    },
+    "settings": [
+      "scene"
+    ]
+  },
+  {
+    "kind": "compose",
+    "title": "Compose",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "compose-in",
+        "single": false
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "compose-out",
+        "label": "Composited image",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "compose-clean-out",
+        "label": "Original image",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "compose-directions-out",
+        "label": "Directions",
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "render",
+      "renderKey"
+    ],
+    "state": {
+      "kind": "compose",
+      "name": "",
+      "nameCleared": false,
+      "frame": "16:9",
+      "background": "transparent",
+      "marks": [],
+      "tagsShown": true,
+      "sceneNote": ""
+    },
+    "settings": [
+      "frame",
+      "background",
+      "marks",
+      "tagsShown",
+      "sceneNote"
+    ]
+  },
+  {
+    "kind": "audioSpeed",
+    "title": "Audio Speed",
+    "sizeHint": {
+      "width": 448,
+      "height": 660
+    },
+    "inputs": [
+      {
+        "handle": "audio-speed-audio",
+        "single": true
+      },
+      {
+        "handle": "audio-speed-video",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "audio-speed-output",
+        "label": "Video",
+        "datatype": "video",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "videoUpscale/video-upscale-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "mergeVideo/merge-video-in",
+          "editVideo/edit-video-in",
+          "audioSpeed/audio-speed-video",
+          "trim/trim-in",
+          "captureFrame/capture-frame-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "renderKey"
+    ],
+    "state": {
+      "kind": "audioSpeed",
+      "name": "",
+      "nameCleared": false,
+      "settings": {
+        "range": {
+          "start": 0,
+          "end": 4
+        },
+        "reverseLimitMs": 17,
+        "bands": [
+          {
+            "id": "sub",
+            "detector": "pitchFall",
+            "direction": "pull",
+            "strength": 10
+          },
+          {
+            "id": "low",
+            "detector": "attack",
+            "direction": "push",
+            "strength": 6
+          },
+          {
+            "id": "mid",
+            "detector": "level",
+            "direction": "push",
+            "strength": 3
+          },
+          {
+            "id": "high",
+            "detector": "attack",
+            "direction": "pull",
+            "strength": 2
+          }
+        ]
+      }
+    },
+    "settings": [
+      "settings",
+      "cardLayout"
+    ]
+  },
+  {
+    "kind": "trim",
+    "title": "Trim",
+    "sizeHint": {
+      "width": 384,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "trim-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "trim-out",
+        "label": "Result",
+        "variations": {
+          "prompt-sequence/newest": [],
+          "prompt-sequence/all": [],
+          "image-collection/newest": [],
+          "image-collection/all": [],
+          "frame-pairs/newest": [],
+          "frame-pairs/all": [],
+          "video-collection/newest": [],
+          "video-collection/all": [],
+          "image/newest": [],
+          "image/all": [],
+          "audio/newest": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "viewer/viewer-data"
+          ],
+          "audio/all": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "viewer/viewer-data"
+          ],
+          "video/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "viewer/viewer-data"
+          ],
+          "video/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "viewer/viewer-data"
+          ],
+          "markdown/newest": [],
+          "markdown/all": [],
+          "model3d/newest": [],
+          "model3d/all": [],
+          "any/newest": [],
+          "any/all": [],
+          "cameraPath/newest": [],
+          "cameraPath/all": []
+        },
+        "datatype": "any",
+        "targets": []
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media",
+      "renderKey"
+    ],
+    "state": {
+      "kind": "trim",
+      "name": "",
+      "nameCleared": false,
+      "trimRange": null
+    },
+    "settings": [
+      "trimRange"
+    ]
+  },
+  {
+    "kind": "captureFrame",
+    "title": "Capture Frame",
+    "sizeHint": {
+      "width": 320,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "capture-frame-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "capture-frame-out",
+        "label": "Image",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "reduce/reduce-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "media"
+    ],
+    "state": {
+      "kind": "captureFrame",
+      "name": "",
+      "nameCleared": false
+    },
+    "settings": []
+  },
+  {
+    "kind": "reduce",
+    "title": "Reduce",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "reduce-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "reduce-out",
+        "label": "reduce-out",
+        "variations": {
+          "prompt-sequence/newest": [],
+          "prompt-sequence/all": [],
+          "image-collection/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "select/select-in",
+            "pairNeighbors/pair-neighbors-in",
+            "viewer/viewer-data"
+          ],
+          "image-collection/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "reduce/reduce-in",
+            "select/select-in",
+            "pairNeighbors/pair-neighbors-in",
+            "viewer/viewer-data"
+          ],
+          "frame-pairs/newest": [],
+          "frame-pairs/all": [],
+          "video-collection/newest": [
+            "mergeVideo/merge-video-in",
+            "viewer/viewer-data"
+          ],
+          "video-collection/all": [
+            "mergeVideo/merge-video-in",
+            "reduce/reduce-in",
+            "viewer/viewer-data"
+          ],
+          "image/newest": [
+            "llmText/llm-data",
+            "chat/chat-in",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "replace/replace-in",
+            "imageUpscale/image-upscale-in",
+            "segmentImage/segment-image-in",
+            "model3d/model3d-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "parallaxScene/parallax-scene-in",
+            "parallaxScene/parallax-scene-depth",
+            "parallaxScene/parallax-scene-objects",
+            "depthLight/depth-light-picture",
+            "depthLight/depth-light-depth",
+            "imageTransition/image-transition-in",
+            "compose/compose-in",
+            "select/select-in",
+            "cameraPath/camera-path-image",
+            "cameraMove/camera-move-image",
+            "cinematicStyle/cinematic-style-refs",
+            "viewer/viewer-data",
+            "depthPreview/original",
+            "depthPreview/depth",
+            "webPage/web-page-picture",
+            "webPage/web-page-depth"
+          ],
+          "image/all": [
+            "llmText/llm-data",
+            "chat/chat-in",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "replace/replace-in",
+            "imageUpscale/image-upscale-in",
+            "segmentImage/segment-image-in",
+            "model3d/model3d-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "parallaxScene/parallax-scene-in",
+            "parallaxScene/parallax-scene-depth",
+            "parallaxScene/parallax-scene-objects",
+            "depthLight/depth-light-picture",
+            "depthLight/depth-light-depth",
+            "imageTransition/image-transition-in",
+            "compose/compose-in",
+            "reduce/reduce-in",
+            "select/select-in",
+            "cameraPath/camera-path-image",
+            "cameraMove/camera-move-image",
+            "cinematicStyle/cinematic-style-refs",
+            "viewer/viewer-data",
+            "depthPreview/original",
+            "depthPreview/depth",
+            "webPage/web-page-picture",
+            "webPage/web-page-depth"
+          ],
+          "audio/newest": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "viewer/viewer-data"
+          ],
+          "audio/all": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "reduce/reduce-in",
+            "viewer/viewer-data"
+          ],
+          "video/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "viewer/viewer-data"
+          ],
+          "video/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "reduce/reduce-in",
+            "viewer/viewer-data"
+          ],
+          "markdown/newest": [
+            "llmText/llm-data",
+            "llmText/llm-system",
+            "llmText/llm-user",
+            "chat/chat-in",
+            "chat/chat-context",
+            "llmImage/llm-data",
+            "llmImage/llm-system",
+            "llmImage/llm-user",
+            "llmVideo/llm-data",
+            "llmVideo/llm-system",
+            "llmVideo/llm-user",
+            "llmAudio/llm-data",
+            "llmAudio/llm-system",
+            "llmAudio/llm-user",
+            "model3d/model3d-prompt",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "merge/merge-in",
+            "textEditor/text-editor-import",
+            "viewer/viewer-data"
+          ],
+          "markdown/all": [
+            "llmText/llm-data",
+            "llmText/llm-system",
+            "llmText/llm-user",
+            "chat/chat-in",
+            "chat/chat-context",
+            "llmImage/llm-data",
+            "llmImage/llm-system",
+            "llmImage/llm-user",
+            "llmVideo/llm-data",
+            "llmVideo/llm-system",
+            "llmVideo/llm-user",
+            "llmAudio/llm-data",
+            "llmAudio/llm-system",
+            "llmAudio/llm-user",
+            "model3d/model3d-prompt",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "merge/merge-in",
+            "reduce/reduce-in",
+            "textEditor/text-editor-import",
+            "viewer/viewer-data"
+          ],
+          "model3d/newest": [
+            "modelView/model-view-in"
+          ],
+          "model3d/all": [
+            "modelView/model-view-in"
+          ],
+          "any/newest": [],
+          "any/all": [],
+          "cameraPath/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data"
+          ],
+          "cameraPath/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data"
+          ]
+        },
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "value",
+      "datatype",
+      "count"
+    ],
+    "state": {
+      "kind": "reduce",
+      "name": "",
+      "nameCleared": false,
+      "selector": "newest",
+      "n": 1
+    },
+    "settings": [
+      "selector",
+      "n"
+    ]
+  },
+  {
+    "kind": "select",
+    "title": "Select",
+    "dynamicTargets": [
+      "llmText/llm-data",
+      "chat/chat-in",
+      "llmImage/llm-data",
+      "llmVideo/llm-data",
+      "llmAudio/llm-data",
+      "replace/replace-in",
+      "imageUpscale/image-upscale-in",
+      "segmentImage/segment-image-in",
+      "model3d/model3d-in",
+      "coalesce/coalesce-primary",
+      "coalesce/coalesce-fallback",
+      "parallaxScene/parallax-scene-in",
+      "parallaxScene/parallax-scene-depth",
+      "parallaxScene/parallax-scene-objects",
+      "depthLight/depth-light-picture",
+      "depthLight/depth-light-depth",
+      "imageTransition/image-transition-in",
+      "compose/compose-in",
+      "select/select-in",
+      "cameraPath/camera-path-image",
+      "cameraMove/camera-move-image",
+      "cinematicStyle/cinematic-style-refs",
+      "viewer/viewer-data",
+      "depthPreview/original",
+      "depthPreview/depth",
+      "webPage/web-page-picture",
+      "webPage/web-page-depth"
+    ],
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "select-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "select-out",
+        "label": "Ordered images",
+        "datatype": "image-collection",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "reduce/reduce-in",
+          "select/select-in",
+          "pairNeighbors/pair-neighbors-in",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [],
+    "state": {
+      "kind": "select",
+      "name": "",
+      "nameCleared": false,
+      "picks": []
+    },
+    "settings": [
+      "picks"
+    ]
+  },
+  {
+    "kind": "pairNeighbors",
+    "title": "Pair neighbors",
+    "sizeHint": {
+      "width": 330,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "pair-neighbors-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "pair-neighbors-out",
+        "label": "Frame pairs",
+        "datatype": "frame-pairs",
+        "targets": [
+          "llmVideo/llm-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [],
+    "state": {
+      "kind": "pairNeighbors",
+      "name": "",
+      "nameCleared": false,
+      "mode": "adjacent"
+    },
+    "settings": [
+      "mode"
+    ]
+  },
+  {
+    "kind": "cameraPath",
+    "title": "Camera Path",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "camera-path-image",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "camera-path-out",
+        "label": "Camera path",
+        "datatype": "cameraPath",
+        "targets": [
+          "llmText/llm-data",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data"
+        ]
+      },
+      {
+        "handle": "camera-path-text-out",
+        "label": "Camera directions",
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [],
+    "state": {
+      "kind": "cameraPath",
+      "name": "",
+      "nameCleared": false,
+      "keyframes": [
+        {
+          "time": 0,
+          "azimuth": 0,
+          "elevation": 0,
+          "distance": 1
+        },
+        {
+          "time": 1,
+          "azimuth": 0,
+          "elevation": 0,
+          "distance": 1
+        }
+      ],
+      "duration": 5
+    },
+    "settings": [
+      "keyframes",
+      "duration"
+    ]
+  },
+  {
+    "kind": "cameraMove",
+    "title": "Camera Move",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "camera-move-image",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "camera-move-text-out",
+        "label": "camera-move-text-out",
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [],
+    "state": {
+      "kind": "cameraMove",
+      "name": "",
+      "nameCleared": false,
+      "camera": {
+        "version": 2,
+        "keyframes": [
+          {
+            "time": 0,
+            "pan": 0,
+            "tilt": 0,
+            "roll": 0,
+            "zoom": 1,
+            "shake": 0,
+            "easing": "linear",
+            "note": ""
+          },
+          {
+            "time": 1,
+            "pan": 36,
+            "tilt": 0,
+            "roll": 0,
+            "zoom": 1,
+            "shake": 0,
+            "easing": "easeInOut",
+            "note": ""
+          }
+        ]
+      },
+      "length": 5
+    },
+    "settings": [
+      "camera",
+      "length"
+    ]
+  },
+  {
+    "kind": "cinematicStyle",
+    "title": "Cinematic Style",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "cinematic-style-refs",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "cinematic-style-out",
+        "label": "cinematic-style-out",
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "value"
+    ],
+    "state": {
+      "kind": "cinematicStyle",
+      "name": "",
+      "nameCleared": false,
+      "source": "preset",
+      "presetId": null,
+      "presetColors": null,
+      "imagePoints": [],
+      "imageAssetId": null,
+      "restyle": false
+    },
+    "settings": [
+      "source",
+      "presetId",
+      "presetColors",
+      "imagePoints",
+      "imageAssetId",
+      "restyle"
+    ]
+  },
+  {
+    "kind": "textEditor",
+    "title": "Text Editor",
+    "sizeHint": {
+      "width": 384,
+      "height": 360
+    },
+    "inputs": [
+      {
+        "handle": "text-editor-import",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "text-editor-out",
+        "label": "text-editor-out",
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "reduce/reduce-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "value"
+    ],
+    "state": {
+      "kind": "textEditor",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Author markdown that flows downstream."
+    },
+    "settings": [],
+    "width": 384,
+    "height": 360
+  },
+  {
+    "kind": "viewer",
+    "title": "Viewer",
+    "sizeHint": {
+      "width": 384,
+      "height": 288
+    },
+    "inputs": [
+      {
+        "handle": "viewer-data",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "viewer-out",
+        "label": "viewer-out",
+        "variations": {
+          "prompt-sequence/newest": [],
+          "prompt-sequence/all": [],
+          "image-collection/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "reduce/reduce-in",
+            "select/select-in",
+            "pairNeighbors/pair-neighbors-in",
+            "viewer/viewer-data"
+          ],
+          "image-collection/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "reduce/reduce-in",
+            "select/select-in",
+            "pairNeighbors/pair-neighbors-in",
+            "viewer/viewer-data"
+          ],
+          "frame-pairs/newest": [],
+          "frame-pairs/all": [],
+          "video-collection/newest": [
+            "mergeVideo/merge-video-in",
+            "reduce/reduce-in",
+            "viewer/viewer-data"
+          ],
+          "video-collection/all": [
+            "mergeVideo/merge-video-in",
+            "reduce/reduce-in",
+            "viewer/viewer-data"
+          ],
+          "image/newest": [
+            "llmText/llm-data",
+            "chat/chat-in",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "replace/replace-in",
+            "imageUpscale/image-upscale-in",
+            "segmentImage/segment-image-in",
+            "model3d/model3d-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "parallaxScene/parallax-scene-in",
+            "parallaxScene/parallax-scene-depth",
+            "parallaxScene/parallax-scene-objects",
+            "depthLight/depth-light-picture",
+            "depthLight/depth-light-depth",
+            "imageTransition/image-transition-in",
+            "compose/compose-in",
+            "select/select-in",
+            "cameraPath/camera-path-image",
+            "cameraMove/camera-move-image",
+            "cinematicStyle/cinematic-style-refs",
+            "viewer/viewer-data",
+            "depthPreview/original",
+            "depthPreview/depth",
+            "webPage/web-page-picture",
+            "webPage/web-page-depth"
+          ],
+          "image/all": [
+            "llmText/llm-data",
+            "chat/chat-in",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "replace/replace-in",
+            "imageUpscale/image-upscale-in",
+            "segmentImage/segment-image-in",
+            "model3d/model3d-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "parallaxScene/parallax-scene-in",
+            "parallaxScene/parallax-scene-depth",
+            "parallaxScene/parallax-scene-objects",
+            "depthLight/depth-light-picture",
+            "depthLight/depth-light-depth",
+            "imageTransition/image-transition-in",
+            "compose/compose-in",
+            "select/select-in",
+            "cameraPath/camera-path-image",
+            "cameraMove/camera-move-image",
+            "cinematicStyle/cinematic-style-refs",
+            "viewer/viewer-data",
+            "depthPreview/original",
+            "depthPreview/depth",
+            "webPage/web-page-picture",
+            "webPage/web-page-depth"
+          ],
+          "audio/newest": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "viewer/viewer-data"
+          ],
+          "audio/all": [
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "audioSpeed/audio-speed-audio",
+            "trim/trim-in",
+            "viewer/viewer-data"
+          ],
+          "video/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "viewer/viewer-data"
+          ],
+          "video/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data",
+            "videoUpscale/video-upscale-in",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "mergeVideo/merge-video-in",
+            "editVideo/edit-video-in",
+            "audioSpeed/audio-speed-video",
+            "trim/trim-in",
+            "captureFrame/capture-frame-in",
+            "viewer/viewer-data"
+          ],
+          "markdown/newest": [
+            "llmText/llm-data",
+            "llmText/llm-system",
+            "llmText/llm-user",
+            "chat/chat-in",
+            "chat/chat-context",
+            "llmImage/llm-data",
+            "llmImage/llm-system",
+            "llmImage/llm-user",
+            "llmVideo/llm-data",
+            "llmVideo/llm-system",
+            "llmVideo/llm-user",
+            "llmAudio/llm-data",
+            "llmAudio/llm-system",
+            "llmAudio/llm-user",
+            "model3d/model3d-prompt",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "merge/merge-in",
+            "textEditor/text-editor-import",
+            "viewer/viewer-data"
+          ],
+          "markdown/all": [
+            "llmText/llm-data",
+            "llmText/llm-system",
+            "llmText/llm-user",
+            "chat/chat-in",
+            "chat/chat-context",
+            "llmImage/llm-data",
+            "llmImage/llm-system",
+            "llmImage/llm-user",
+            "llmVideo/llm-data",
+            "llmVideo/llm-system",
+            "llmVideo/llm-user",
+            "llmAudio/llm-data",
+            "llmAudio/llm-system",
+            "llmAudio/llm-user",
+            "model3d/model3d-prompt",
+            "coalesce/coalesce-primary",
+            "coalesce/coalesce-fallback",
+            "merge/merge-in",
+            "textEditor/text-editor-import",
+            "viewer/viewer-data"
+          ],
+          "model3d/newest": [
+            "modelView/model-view-in"
+          ],
+          "model3d/all": [
+            "modelView/model-view-in"
+          ],
+          "any/newest": [],
+          "any/all": [],
+          "cameraPath/newest": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data"
+          ],
+          "cameraPath/all": [
+            "llmText/llm-data",
+            "llmImage/llm-data",
+            "llmVideo/llm-data",
+            "llmAudio/llm-data"
+          ]
+        },
+        "datatype": "markdown",
+        "targets": [
+          "llmText/llm-data",
+          "llmText/llm-system",
+          "llmText/llm-user",
+          "chat/chat-in",
+          "chat/chat-context",
+          "llmImage/llm-data",
+          "llmImage/llm-system",
+          "llmImage/llm-user",
+          "llmVideo/llm-data",
+          "llmVideo/llm-system",
+          "llmVideo/llm-user",
+          "llmAudio/llm-data",
+          "llmAudio/llm-system",
+          "llmAudio/llm-user",
+          "model3d/model3d-prompt",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "merge/merge-in",
+          "textEditor/text-editor-import",
+          "viewer/viewer-data"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "value",
+      "datatype"
+    ],
+    "state": {
+      "kind": "viewer",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Renders the wired output.",
+      "mode": "cursor"
+    },
+    "settings": [],
+    "width": 384,
+    "height": 288
+  },
+  {
+    "kind": "modelView",
+    "title": "Model View",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [
+      {
+        "handle": "model-view-in",
+        "single": true
+      }
+    ],
+    "outputs": [
+      {
+        "handle": "model-view-out",
+        "label": "model-view-out",
+        "datatype": "image",
+        "targets": [
+          "llmText/llm-data",
+          "chat/chat-in",
+          "llmImage/llm-data",
+          "llmVideo/llm-data",
+          "llmAudio/llm-data",
+          "replace/replace-in",
+          "imageUpscale/image-upscale-in",
+          "segmentImage/segment-image-in",
+          "model3d/model3d-in",
+          "coalesce/coalesce-primary",
+          "coalesce/coalesce-fallback",
+          "parallaxScene/parallax-scene-in",
+          "parallaxScene/parallax-scene-depth",
+          "parallaxScene/parallax-scene-objects",
+          "depthLight/depth-light-picture",
+          "depthLight/depth-light-depth",
+          "imageTransition/image-transition-in",
+          "compose/compose-in",
+          "select/select-in",
+          "cameraPath/camera-path-image",
+          "cameraMove/camera-move-image",
+          "cinematicStyle/cinematic-style-refs",
+          "viewer/viewer-data",
+          "depthPreview/original",
+          "depthPreview/depth",
+          "webPage/web-page-picture",
+          "webPage/web-page-depth"
+        ]
+      },
+      {
+        "handle": "model-view-model-out",
+        "label": "model-view-model-out",
+        "datatype": "model3d",
+        "targets": [
+          "modelView/model-view-in"
+        ]
+      }
+    ],
+    "fragments": [],
+    "localKeys": [
+      "model",
+      "viewRender",
+      "viewRenderKey",
+      "viewNotes",
+      "viewCrop"
+    ],
+    "state": {
+      "kind": "modelView",
+      "name": "",
+      "nameCleared": false,
+      "view": {
+        "azimuth": 30,
+        "elevation": 15,
+        "lens": 50
+      },
+      "look": {
+        "light": "studio",
+        "shading": "textured",
+        "cavity": true,
+        "occlusion": true
+      }
+    },
+    "settings": [
+      "view",
+      "look"
+    ]
+  },
+  {
+    "kind": "depthPreview",
+    "title": "Depth Preview",
+    "sizeHint": {
+      "width": 416,
+      "height": 814
+    },
+    "inputs": [
+      {
+        "handle": "original",
+        "single": true
+      },
+      {
+        "handle": "depth",
+        "single": true
+      }
+    ],
+    "outputs": [],
+    "fragments": [],
+    "localKeys": [],
+    "state": {
+      "kind": "depthPreview",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Explore an image with its matching depth map.",
+      "convention": "marigold-spectral",
+      "strength": 50,
+      "speed": "normal",
+      "playing": true,
+      "motion": "orbit"
+    },
+    "settings": [
+      "convention",
+      "strength",
+      "speed",
+      "playing",
+      "motion"
+    ]
+  },
+  {
+    "kind": "webPage",
+    "title": "Web Page",
+    "sizeHint": {
+      "width": 416,
+      "height": 698
+    },
+    "inputs": [
+      {
+        "handle": "web-page-picture",
+        "single": true
+      },
+      {
+        "handle": "web-page-depth",
+        "single": true
+      }
+    ],
+    "outputs": [],
+    "fragments": [],
+    "localKeys": [],
+    "state": {
+      "kind": "webPage",
+      "name": "",
+      "nameCleared": false,
+      "helpText": "Publish a picture and its depth map as a page anyone with the link can open.",
+      "convention": "marigold-spectral"
+    },
+    "settings": [
+      "convention"
+    ]
+  },
+  {
+    "kind": "group",
+    "title": "Group",
+    "sizeHint": {
+      "width": 0,
+      "height": 0
+    },
+    "inputs": [],
+    "outputs": [],
+    "fragments": [],
+    "localKeys": [
+      "dropActive"
+    ],
+    "state": {
+      "kind": "group",
+      "name": "",
+      "nameCleared": false
+    },
+    "settings": []
+  }
+]
